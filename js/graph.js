@@ -214,7 +214,7 @@
     layers.edges.style.display = mapMode ? "none" : "";
     layers.nodes.style.display = mapMode ? "none" : "";
     layers.leaves.style.display = mapMode ? "none" : "";
-    layers.tokens.style.display = mapMode ? "none" : "";
+    layers.tokens.style.display = "";
     layers.labels.style.display = mapMode ? "none" : "";
   }
 
@@ -438,8 +438,28 @@
   }
 
   function nodePos(viewId, nodeId) {
+    if (mapMode && mapReady) {
+      var g = layers.map.querySelector('[data-node="' + nodeId + '"]');
+      if (g) {
+        var b = g.getBBox();
+        return { x: b.x + b.width / 2, y: b.y + b.height / 2 };
+      }
+    }
     var n = viewNodes[nodeId];
     return n ? { x: n.x, y: n.y } : null;
+  }
+
+  function edgePoint(viewId, from, to, u) {
+    if (mapMode) {
+      var el = layers.map.querySelector('[data-edge="' + from + "->" + to + '"]');
+      if (!el || !el.getTotalLength) return null;
+      var len = el.getTotalLength();
+      var pt = el.getPointAtLength(L.clamp(u, 0, 1) * len);
+      return { x: pt.x, y: pt.y };
+    }
+    var a = nodePos(viewId, from), b = nodePos(viewId, to);
+    if (!a || !b) return null;
+    return { x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u };
   }
 
   function edgePath(viewId, from, to) {
@@ -448,6 +468,19 @@
   }
 
   function pulse(viewId, nodeId, cls) {
+    if (mapMode) {
+      var g = layers.map.querySelector('[data-node="' + nodeId + '"]');
+      if (!g) return null;
+      var b = g.getBBox();
+      var meta = data.views["00"].nodes.find(function (n) { return n.id === nodeId; });
+      var stroke = meta ? zoneStyle(meta.zone).stroke : "#6d28d9";
+      var pr = L.attr(L.ns("rect"), {
+        x: b.x - 5, y: b.y - 5, width: b.width + 10, height: b.height + 10, rx: 12,
+        class: cls + " stage-pulse", stroke: stroke
+      });
+      layers.tokens.appendChild(pr);
+      return pr;
+    }
     var n = viewNodes[nodeId];
     if (!n) return null;
     var st = zoneStyle(n.zone);
@@ -483,6 +516,7 @@
     clearSelection: clearSelection,
     follow: follow,
     nodePos: nodePos,
+    edgePoint: edgePoint,
     nodeById: function (viewId, nodeId) { return viewNodes[nodeId]; },
     edgePath: edgePath,
     pulse: pulse,

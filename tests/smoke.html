@@ -177,6 +177,18 @@
                 !!open && open.textContent.indexOf("candidate commit") >= 0,
                 open && open.textContent.slice(0, 90));
           check("loop shows a diagram", !!(open && open.querySelector("img")));
+          check("map flowbar lists 3 flows",
+                document.querySelectorAll("#flowlist button").length === 3,
+                document.querySelectorAll("#flowlist button").length);
+          Loupe.player.play("00-github-feature");
+          Loupe.player.seek(1.0);
+          var tok = document.querySelector(".flow-token");
+          var t1 = tok && tok.getAttribute("transform");
+          Loupe.player.seek(3.2);
+          var t2 = tok && tok.getAttribute("transform");
+          check("token follows the map's real edges", !!t1 && !!t2 && t1 !== t2, t1 + " -> " + t2);
+          var ep = Loupe.graph.edgePoint("00", "sources", "intake", 0.5);
+          check("map edge geometry exposed", !!ep && isFinite(ep.x), ep && ep.x + "," + ep.y);
           Loupe.router.go({ view: "01" });
           setTimeout(next, 150);
         },

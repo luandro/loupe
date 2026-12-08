@@ -30,7 +30,7 @@
 
   function setView(route) {
     if (!bar) return;
-    var anims = (L.graph.isMapMode && L.graph.isMapMode()) ? [] : animationsFor(route.view);
+    var anims = animationsFor(route.view);
     bar.hidden = !anims.length;
     if (route.view !== currentView) {
       currentView = route.view;
@@ -159,12 +159,8 @@
     if (seg.kind === "at" || seg.kind === "jump") {
       pos = L.graph.nodePos(currentView, seg.node);
     } else if (seg.kind === "edge") {
-      var a = L.graph.nodePos(currentView, seg.from);
-      var b = L.graph.nodePos(currentView, seg.to);
-      if (a && b) {
-        var u = (t - seg.t0) / Math.max(seg.t1 - seg.t0, 1e-6);
-        pos = { x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u };
-      }
+      var u = (t - seg.t0) / Math.max(seg.t1 - seg.t0, 1e-6);
+      pos = L.graph.edgePoint(currentView, seg.from, seg.to, u);
     }
     if (token && pos) token.setAttribute("transform", "translate(" + pos.x + "," + pos.y + ")");
     if (scrub) scrub.value = total ? (t / total) * 1000 : 0;
