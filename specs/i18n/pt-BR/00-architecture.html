@@ -107,3 +107,69 @@
           <li>Desconhecido nunca significa falhou, teve sucesso, cota não usada ou seguro para retentar; um efeito remoto que expirou permanece não resolvido até ser conferido contra o destino.</li>
         </ul>
       </section>
+<section id="ownership" data-source-hash="ff8b69b1d352e783">
+        <h2>3. Propriedade dos módulos</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Módulo</th><th>É dono de</th><th>Não deve ser dono de</th></tr></thead>
+            <tbody>
+              <tr><td><a href="01-contracts-state.html">Contratos e estado</a></td><td>IDs, esquemas, migrações, transações, recuperação</td><td>Política de roteamento ou comportamento de provedor</td></tr>
+              <tr><td><a href="02-registry-discovery.html">Registro e descoberta</a></td><td>Candidatos, habilitação, capacidade, revisão de setup</td><td>Coleta de uso</td></tr>
+              <tr><td><a href="03-observations.html">Observações</a></td><td>Normalização de fontes, frescor, proveniência</td><td>Escritas no GitHub ou autorização de cota</td></tr>
+              <tr><td><a href="04-quota.html">Cota e orçamento</a></td><td>Janelas, reservas, folga</td><td>Escolha de modelo</td></tr>
+              <tr><td><a href="05-intake-egm.html">Entrada e EGM</a></td><td>Autorização, extração do clairic, decisões do clef, dimensionamento</td><td>Agendamento ou deploy</td></tr>
+              <tr><td><a href="06-planning-scheduling.html">Planejamento e agendamento</a></td><td>Planos de uma mudança pequena, reivindicações, retentativas</td><td>Inferência de modelo</td></tr>
+              <tr><td><a href="07-roles-routing.html">Papéis e roteamento</a></td><td>Roteamento pelo mais barato qualificado, mapa de avaliação, pins</td><td>Alocação de leases</td></tr>
+              <tr><td><a href="08-adapters.html">Adaptadores de harness</a></td><td>Invocação tipada, execução, parsing, atestação</td><td>Efeitos privilegiados</td></tr>
+              <tr><td><a href="09-sandbox-egress.html">Sandbox e egresso</a></td><td>Fronteiras de processo, filesystem, credencial, rede e dados</td><td>Escolha de modelo</td></tr>
+              <tr><td><a href="10-execution-evidence.html">Execução e evidência</a></td><td>Manifestos de execução, checagens, revisão independente</td><td>Execução não confiável no contexto do host</td></tr>
+              <tr><td><a href="11-effects.html">Efeitos de merge e deploy</a></td><td>Intenções de efeito, pré-condições, reconciliação</td><td>Invocação de harness</td></tr>
+              <tr><td><a href="12-interface-operations.html">Interface e operações</a></td><td>CLI, dashboard, replay, saúde, atenção</td><td>Payloads brutos de provedores</td></tr>
+              <tr><td><a href="13-migration-assurance.html">Migração e garantia</a></td><td>Transferência de propriedade, comparação em sombra, rollback</td><td>Despacho paralelo legado/novo</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>As dependências apontam para baixo: contratos/estado são centrais; política, agendador, roteador, adaptadores, verificador e efeitos consomem contratos; UI e CLI consomem modelos de leitura. Comportamento específico de provedor nunca vaza para as máquinas de estado do núcleo. Um fixture versionado de arquitetura enumera as arestas permitidas e o mapeamento dos módulos lógicos em Rust para estes módulos de documentação; a CI rejeita imports não declarados, mapeamentos ausentes, padrões desatualizados e texto normativo conflitante.</p>
+      </section>
+<section id="execution-model" data-source-hash="e53cee5ed979da42">
+        <h2>5. Modelo de execução</h2>
+        <div class="flow">
+          <ol>
+            <li><strong>Entrada:</strong> autoriza a revisão exata da issue; <code>clairic</code> extrai campos tipados; <code>clef</code> decide tamanho, rota e risco com probabilidades por opção.</li>
+            <li><strong>Criador de spec (EGM):</strong> transforma a issue autorizada em um pull request pequeno e sua especificação; pequeno é spec direta, médio adiciona dependências, grande é escopo dividido por um sênior.</li>
+            <li><strong>Rota:</strong> escolhe o modelo mais barato que supera a avaliação e a barra de risco do papel; escala apenas se necessário; espera se nenhum qualificar.</li>
+            <li><strong>Construção:</strong> roda o adaptador qualificado dentro do sandbox no modelo escolhido.</li>
+            <li><strong>Verificação:</strong> roda as checagens do repositório no candidato exato, em um sandbox de verificador separado.</li>
+            <li><strong>Revisão:</strong> começa no degrau que o risco exige — open-code-review, depois sol, opus, fable, astra, OhMyBug — e avança até a aceitação ou escalada.</li>
+            <li><strong>Merge:</strong> auto-merge quando todo revisor passa sem desvio da spec e a base está inalterada; o portão humano é raro, só para ambiguidade não resolvida, risco extremo ou mudança que move a base.</li>
+            <li><strong>Efeito:</strong> reconcilia o merge no GitHub e confirma o que pousou.</li>
+            <li><strong>Reflexão:</strong> atualiza <code>AGENTS.md</code> e skills (contexto), melhora a documentação e limpa worktrees e sandboxes.</li>
+            <li><strong>Observação:</strong> publica scorecards de custo e qualidade; alimenta a saúde de rotas e o mapa de avaliação de volta na entrada e no roteador.</li>
+          </ol>
+        </div>
+        <h3>Um único caminho de admissão de inferência</h3>
+        <p>Toda chamada de modelo gerenciada pela fábrica — extração, decisão, planejamento, implementação, verificação, revisão e escalada — usa um adaptador qualificado, uma checagem de orçamento e a guarda de egresso. Cada chamada registra seu estágio, papel, rota, token e custo. Chamadas pagas com preço desconhecido ou sem limite aprovado são bloqueadas; rotas grátis ainda registram uso.</p>
+        <h3>Mapa de avaliação</h3>
+        <p>Todo estágio tem uma avaliação sobre issues reais do passado com desfechos conhecidos como bons. Um modelo só pode exercer um papel depois que sua avaliação prova que ele supera o piso. O mapa de avaliação é versionado; um modelo que falha na avaliação é removido daquele papel até passar de novo.</p>
+        <h3>Gerações de configuração</h3>
+        <p>Toda mudança de config, política, registro, adaptador, prompt e rubrica produz uma revisão monotônica e um digest. Recarregamentos inválidos mantêm a última geração boa conhecida. Tentativas em andamento permanecem fixadas à geração original.</p>
+        <h3>Taxonomia de desfechos</h3>
+        <p>Desfechos de adaptador distinguem sucesso, falha transitória, falha de capacidade, travamento, entrada necessária, aprovação necessária, ferramenta não suportada, protocolo malformado, cancelamento e desconhecido. Apenas falhas transitórias ou de capacidade entram em retentativa limitada ou escalada. Desfechos desconhecidos reconciliam antes de liberar reivindicações ou workspaces.</p>
+      </section>
+<section id="acceptance" data-source-hash="dece50d7623deb9c">
+        <h2>8. Portões de aceitação</h2>
+        <ul>
+          <li>Testes de direção de dependência e de superfície de papéis impedem que módulos de nível inferior importem política, UI ou comportamento específico de provedor.</li>
+          <li>Todo invariante normativo mapeia para testes determinísticos; todo adaptador habilitado tem um smoke ao vivo opt-in com recursos descartáveis e escopados.</li>
+          <li>Testes de falha de crash, autorização obsoleta, lançamento, egresso, corrida de merge, replay e restauração passam.</li>
+          <li>Nenhum portão de segurança é substituído por percentual de cobertura, ranking de benchmark, asserção de modelo ou checagem de existência de artefato.</li>
+          <li>A primeira execução ponta a ponta de issue até merge opera em modo sombra antes de qualquer auto-merge ser habilitado.</li>
+        </ul>
+      </section>
+<section id="sources" data-source-hash="a0c59bd5e4eafd51">
+        <h2>9. Lições das fontes</h2>
+        <div class="source"><h3>Entradas imutáveis e incerteza tipada</h3><p>Sessões fixadas por commit e checagens estritas de capacidade da Fabrica sustentam o modelo de snapshot de execução e reconciliação.</p><p><a href="https://github.com/staltz/fabrica">github.com/staltz/fabrica</a></p></div>
+        <div class="source"><h3>Semântica de fila durável e portas com escopo de papel</h3><p>dsh-superagent-prototype contribui com gerações de efeito e contexto sem autoridade. Seu modelo de execução de alta confiança é rejeitado.</p><p><a href="https://github.com/deepseek-ai/dsh-superagent-prototype">github.com/deepseek-ai/dsh-superagent-prototype</a></p></div>
+        <div class="source"><h3>Contratos operacionais e disciplina de regressão</h3><p>Symphony contribui com config da última versão boa conhecida, taxonomia de retentativa e testes de regressão derivados de falhas. Seu agendador em memória e merge só por prompt são rejeitados.</p><p><a href="https://github.com/openai/symphony">github.com/openai/symphony</a></p></div>
+        <div class="source"><h3>Revisão determinística e decisões baratas</h3><p>open-code-review combina um pipeline determinístico com um agente para revisão precisa e de poucos tokens; OhMyBug adiciona recall especializado de bugs. clef e clairic da Cloudflare fornecem decisões tipadas e extração baratas.</p><p><a href="https://github.com/alibaba/open-code-review">open-code-review</a> · <a href="https://ohmybug.ai">OhMyBug</a> · <a href="https://developers.cloudflare.com/workers-ai/models/clef/">clef</a> · <a href="https://developers.cloudflare.com/workers-ai/models/clairic/">clairic</a></p></div>
+      </section>

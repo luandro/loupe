@@ -8,3 +8,131 @@
         <li>Quais tipos de efeito são coalescíveis, e quais exigem ordenação estrita por repositório?</li>
         <li>Onde a evidência de auditoria assinada deve ser ancorada fora da zona de confiança do host?</li>
       </ul></section>
+<section id="diagram" data-source-hash="30372cf7cec9be58"><h2>2. Fluxo de estado</h2>
+        <figure class="diagram"><img src="diagrams/01-contracts-state.svg" alt="Intenções da CLI ou do daemon entram em uma transação SQLite que grava estado de domínio, eventos de outbox e metadados de auditoria. Estado e eventos projetam snapshots, UI e SSE."><figcaption>Uma transação confirma o estado e sua outbox. Projeções são derivadas e nunca autorizam trabalho.</figcaption></figure>
+      </section>
+<section id="identity" data-source-hash="0af193971464b563"><h2>4. Modelo de identidade</h2>
+        <ul>
+          <li><code>RepositoryId</code>: ID estável do repositório no GitHub mais dono/nome.</li>
+          <li><code>IssueId</code> e <code>IssueRevision</code>: repositório/issue mais hash do conteúdo protegido.</li>
+          <li><code>GraphId</code>/<code>GraphRevision</code> e <code>LaneId</code>: versões imutáveis de plano.</li>
+          <li><code>WorkSpecId</code>: versão imutável da especificação de trabalho autorizada.</li>
+          <li><code>AttemptId</code>, <code>RunId</code>, fence, época de dono e nonce de lançamento.</li>
+          <li><code>ModelId</code>, <code>RouteId</code>, <code>HarnessId</code> e <code>AccountId</code> opaco.</li>
+          <li><code>QuotaWindowId</code>: conta, tipo de janela do provedor, escopo, unidade, geração de reset.</li>
+          <li><code>DecisionId</code>, <code>EffectId</code>, <code>ArtifactId</code> e <code>ObservationId</code>.</li>
+        </ul>
+        <p>IDs são imutáveis depois de confirmados. Nomes de exibição podem mudar sem mudar a identidade. Hashes curtos são apenas rótulos; identidade durável usa IDs/digests completos e imutáveis com detecção de colisão.</p>
+      </section>
+<section id="diagnostics" data-source-hash="d02e94d0e9315c90"><h2>10. Diagnósticos</h2>
+        <p>Erros usam um namespace estável como <code>AUTH_REVISION_MISMATCH</code>, <code>QUOTA_INCLUSION_AMBIGUOUS</code>, <code>LAUNCH_PERMIT_STALE</code>, <code>CLAIM_DOMAIN_UNKNOWN</code>, <code>EGRESS_DATA_CLASS_DENIED</code> e <code>EFFECT_OUTCOME_UNKNOWN</code>. Cada diagnóstico inclui código, entidade, campo/local, detalhe seguro, retentabilidade e referência de evidência.</p>
+        <p><code>harness-manager plan &lt;issue|lane|effect&gt;</code> é somente leitura e retorna transições pretendidas, bloqueios, rota selecionada, reserva/intenções de efeito e código de saída <code>0</code> (em sincronia), <code>2</code> (mudanças acionáveis) ou <code>1</code> (erro/bloqueado).</p>
+      </section>
+<section id="migrations" data-source-hash="781ec962d14fb302"><h2>9. Migrações e retenção</h2>
+        <ul>
+          <li>Migrações são aditivas, a menos que exista um shim de compatibilidade explícito.</li>
+          <li>Ordem de campos de DTO/view públicos e fixtures antigos são preservados onde prometido.</li>
+          <li>Abrir/migrar concorrentemente é serializado; uma migração falha deixa o banco inalterado.</li>
+          <li>Esquemas novo e migrado são comparados nos testes.</li>
+          <li><code>migrate</code> suporta dry-run, backup pré-migração verificado, simulação de restauração e checagem de compatibilidade com execução em andamento.</li>
+          <li>Retenção cobre observações, execuções, artefatos, versões de prompt/config, recibos de efeito e registros de idempotência. Intenções não resolvidas, tentativas desconhecidas e evidência referenciada nunca são apagadas.</li>
+          <li>Evidência de auditoria é vinculada por digest e protegida por integridade; ancoragem fora do host é uma decisão de política, não uma propriedade presumida.</li>
+        </ul>
+      </section>
+<section id="acceptance" data-source-hash="e4a51d514624914a"><h2>11. Testes de aceitação</h2><ul>
+        <li>Toda transição estado/evento permitida e toda transição ilegal.</li>
+        <li>Commit/rollback, enfileirar-antes-do-commit, crash durante o handler, conclusão obsoleta e reenfileiramento enquanto roda.</li>
+        <li>Fixtures de esquema antigos, migração concorrente, atomicidade de migração falha, equivalência novo-vs-migrado e recusa de esquema mais novo.</li>
+        <li>Reinício antes do permit, depois do permit, depois do marcador e depois do worker iniciar; launcher pausado após revogação de época; parada durante permit/marcador, fallback de daemon travado, encerramento de todos os cgroups e revogação do broker; retomar nunca reenvia efeitos retidos automaticamente.</li>
+        <li>Casos de replay duplicado, ausente, sem evento, multi-evento, numérico no meio da transação, expirado e com esquema incompatível; reinício no mesmo ledger retoma, enquanto um ledger restaurado ressincroniza.</li>
+        <li>Salvar config obsoleta retorna conflito; recarga inválida mantém a última versão boa; tentativa em andamento permanece fixada.</li>
+        <li>Retenção nunca apaga evidência não resolvida ou referenciada; a simulação de restauração reproduz o estado confirmado.</li>
+      </ul></section>
+<section id="sources" data-source-hash="2037a544dda434e5"><h2>12. Lições das fontes</h2>
+        <div class="source"><h3>Fabrica</h3><p>Esquemas estritos, diagnósticos estáveis, SQLite com WAL/FK, views de compatibilidade, snapshots imutáveis, idempotência determinística e incerteza tipada.</p><p><a href="https://github.com/staltz/fabrica">github.com/staltz/fabrica</a></p></div>
+        <div class="source"><h3>dsh-superagent-prototype</h3><p>Núcleo puro, escritor único, fronteira pós-commit, revisões numeradas, gerações de efeito duráveis, store seguro para rollback e testes de desvio de documentação.</p><p><a href="https://github.com/deepseek-ai/dsh-superagent-prototype">github.com/deepseek-ai/dsh-superagent-prototype</a></p></div>
+        <div class="source"><h3>Temporal, XState e AWS</h3><p>Histórico durável de eventos, transição pura mais intenções de ação não executadas, espera humana explícita, um único dono de retentativa e idempotência antes de retentar com efeito colateral.</p><p><a href="https://docs.temporal.io/evaluate/understanding-temporal">Temporal</a> · <a href="https://stately.ai/docs/xstate/v5/pure-transitions">XState</a> · <a href="https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/">AWS</a></p></div>
+      </section>
+<section id="contracts" data-source-hash="ea68b2a8df5cf895"><h2>3. Catálogo de contratos</h2>
+        <div class="table-wrap"><table><thead><tr><th>Contrato</th><th>Conteúdo obrigatório</th><th>Regra de versão</th></tr></thead><tbody>
+          <tr><td><code>FactoryRevision</code></td><td>Digests de config/política/registro/adaptador/prompt/rubrica e resultado da validação semântica.</td><td>Imutável; candidatos inválidos nunca publicam.</td></tr>
+          <tr><td><code>ExecutionInputManifestV1</code></td><td>Tentativa/execução, revisões de issue/grafo/faixa, papel/tarefa, rota/conta, digests de adaptador/sandbox/egresso, hashes de prompt/spec/critérios, expectativas de base/head, IDs de reserva.</td><td>Digest vinculado a permissão, marcador, execução, revisão e efeitos.</td></tr>
+          <tr><td><code>IssueAuthorization</code></td><td>Repositório, issue, hash da revisão protegida, ator, evento gatilho, prova, geração de política, expiração/revogação.</td><td>Prova de revisão exata; registros obsoletos não podem ser reutilizados.</td></tr>
+          <tr><td><code>WorkSpec@1</code></td><td>Hashes de issue/spec autorizados, critérios de pronto, caminhos esperados/protegidos, piso de portão, risco, geração de política, oráculo de migração, aprovador/expiração.</td><td>Imutável; mudança de issue/spec/política invalida o trabalho a jusante.</td></tr>
+          <tr><td><code>LaneGraph</code></td><td>Chaves estáveis de faixa, dependências, critérios de aceitação, reivindicações, risco, orçamentos, contrato de saída, commit base.</td><td>Revisões imutáveis do grafo; mudanças replanejam.</td></tr>
+          <tr><td><code>RouteDecision</code></td><td>Entradas fixadas, rota selecionada, faixa de capacidade, decomposição do score, candidatos rejeitados/motivos, requisitos de reserva, confiança.</td><td>Reprodutível a partir dos digests de entrada registrados.</td></tr>
+          <tr><td><code>Attempt</code></td><td>Fence, época de dono, permissão, manifesto de entrada, reivindicações, reservas, identidade do processo, estado e desfecho.</td><td>Resultados atrasados de fences antigos são rejeitados.</td></tr>
+          <tr><td><code>EvidenceManifest</code></td><td>Candidato exato, comandos/resultados, artefatos, veredictos de revisores, débitos de uso, avisos, identidades de produtor/verificador.</td><td>Vinculado por hash; asserções do worker permanecem não confiáveis.</td></tr>
+          <tr><td><code>EffectIntent</code></td><td>ID do efeito, tipo, chave de idempotência, digests exatos de entrada, pré-condições do destino, IDs de operação/revisão, estado.</td><td>Desconhecido bloqueia duplicatas; só prova do destino encerra.</td></tr>
+          <tr><td><code>HumanDecision</code></td><td>Token de decisão, ator, hash/revisão alvo, opções, escolha, justificativa, timestamp, expiração.</td><td>Decisões duplicadas, obsoletas ou incompatíveis são rejeitadas.</td></tr>
+          <tr><td><code>Interaction</code></td><td>Evento/thread de origem, classe de ator, autoridade nenhuma/explicita, revisão de issue/política, tentativa dona, horários de entrega/leitura/ack/devolução.</td><td>Entrega de contexto nunca cria autoridade.</td></tr>
+        </tbody></table></div>
+        <p>Contratos públicos rejeitam campos desconhecidos, enums inválidos, digests ausentes e versões incompatíveis com códigos de motivo estáveis e localização de campo. Artefatos Markdown podem ser legíveis por humanos, mas não são a única interface de máquina.</p>
+      </section>
+<section id="ledger" data-source-hash="3cbf8099eb893630"><h2>5. Ledger SQLite</h2>
+        <h3>Propriedades obrigatórias</h3><ul>
+          <li>Modo WAL, chaves estrangeiras e <code>synchronous=FULL</code> para commits que autorizam despacho ou efeitos.</li>
+          <li>Migrações embutidas e versionadas; esquemas mais novos são recusados.</li>
+          <li><code>sequence</code> confirmada monotônica, <code>dispatch_epoch</code> e <code>system_stopped</code> durável; <code>ordinal</code> de evento por transação.</li>
+          <li>Daemon escritor único protegido por lock exclusivo. Comandos de CLI que mutam usam o mesmo caminho autenticado de dono.</li>
+          <li>Publicação atômica para projeções: arquivo temporário + fsync + rename + sync do diretório.</li>
+        </ul>
+        <h3>Uma transação confirma, conforme aplicável</h3><ul>
+          <li>transição de issue/grafo/faixa/tentativa, fence/época de dono atual, época de despacho e estado de parada do sistema;</li>
+          <li>reivindicações de caminho e domínio de conflito;</li>
+          <li>reservas de cota/orçamento e estado de débito;</li>
+          <li>intenção de despacho ou efeito;</li>
+          <li>evento de outbox e metadados de auditoria.</li>
+        </ul>
+        <div class="callout"><strong>Regra pós-commit:</strong> atualizações de cache/saúde em memória podem ocorrer depois do commit. Todo efeito colateral externo já precisa ter uma intenção durável na transação que confirmou.</div>
+        <p>A raiz de estado usa <code>config/</code>, <code>state/</code>, <code>ledger/</code>, <code>runs/</code>, <code>worktrees/</code>, <code>logs/</code> e <code>ui/</code>. Diretórios são <code>0700</code>; arquivos de estado, config, execução e log são <code>0600</code>. Um principal dedicado do plano de controle é dono do SQLite e da coordenação confiável; no máximo um principal de broker detém segredos upstream. <code>doctor</code> falha fechado em caminhos de estado/config/execução/log acessíveis por grupo ou mundo, mas não no socket de runtime do broker, deliberadamente entre principais.</p>
+      </section>
+<section id="reducer" data-source-hash="91dd0417943c6e34"><h2>6. Redutor e intenções</h2>
+        <pre><code>reduce(state, event) -&gt; ReduceOutcome {
+  next_state,
+  intents: Vec&lt;EffectIntent&gt;,
+  events: Vec&lt;OutboxEvent&gt;,
+  audit: AuditRecord
+}</code></pre>
+        <ul>
+          <li>O redutor é puro e determinístico. Ele nunca executa efeitos de rede, processo, modelo, git ou filesystem.</li>
+          <li>O executor de efeitos executa intenções e devolve recibos autoritativos como novos eventos.</li>
+          <li>Eventos duplicados são idempotentes pelo ID do evento; eventos obsoletos ou de versão desconhecida falham fechado.</li>
+          <li>Toda transição registra ator, motivo, revisões de issue/grafo/política, sequência e referência de evidência.</li>
+          <li>O agendamento de retentativa vive em um único dono. Jitter aleatório é gerado uma vez e persistido para que o replay continue determinístico.</li>
+        </ul>
+        <h3>Classes de desfecho</h3>
+        <p><code>success</code>, <code>transient_failure</code>, <code>capability_failure</code>, <code>stalled</code>, <code>input_required</code>, <code>approval_required</code>, <code>unsupported_tool</code>, <code>malformed_protocol</code>, <code>cancelled</code> e <code>unknown</code>. Requisitos de entrada/aprovação entram em estados bloqueados duráveis. Desconhecido exige reconciliação.</p>
+      </section>
+<section id="launch" data-source-hash="1608aff71dd5eca9"><h2>7. Recuperação de lançamento</h2>
+        <ol>
+          <li>Confirma a tentativa <code>authorized</code>, fence, reivindicações, reservas, época de dono, época de despacho, estado de parada do sistema e intenção de lançamento.</li>
+          <li>O launcher pede uma permissão de uso único. O daemon revalida todas as entradas, vincula boot ID/PID/horário de início do launcher e registra <code>launching</code>.</li>
+          <li>O launcher cria o cgroup e o marcador específicos da execução com run/nonce/permit/época/identidade do processo e então executa o adaptador imutável.</li>
+          <li>A tentativa vira <code>running</code> somente após o marcador e a verificação de processo vivo.</li>
+          <li>Ao reiniciar, incrementa a época de dono, define o estado de parada do sistema se necessário, revoga todas as permissões antigas antes da varredura de recuperação e bloqueia novos lançamentos enquanto parado.</li>
+          <li>Libera reivindicações somente quando o launcher antigo está provadamente ausente e não existe marcador, cgroup, processo, provedor ou evidência de artefato.</li>
+          <li>Tentativas desconhecidas são cercadas e terminadas antes de reutilizar o workspace; uso no provedor e artefatos reconciliam primeiro.</li>
+        </ol>
+        <p><code>stop</code> define atomicamente <code>system_stopped</code>, incrementa <code>dispatch_epoch</code>, bloqueia todas as novas chamadas de modelo, lançamentos e envios de efeito Gate 1/Gate 3, revoga permissões e concessões do broker, e termina todos os cgroups rastreados de worker/verificador — não apenas os launchers. Se o socket do daemon travou, a CLI para a unit do serviço, para/recarrega a unit do broker ou de outro modo revoga suas concessões, adquire o lock exclusivo do SQLite, confirma a mesma transição e mata os cgroups registrados. <code>resume</code> limpa <code>system_stopped</code> para trabalho novo, mas deixa efeitos retidos estacionados até uma revalidação explícita carimbar uma nova geração e a época de despacho atual.</p>
+      </section>
+<section id="projections" data-source-hash="13f09525588f1483"><h2>8. Projeções e replay</h2>
+        <p><code>state/current.json</code>, <code>ui/snapshot.json</code> e arquivos JSONL de eventos são derivados de sequências confirmadas. Eles carregam a sequência de origem, versão de esquema e atraso da projeção. Uma reconstrução determinística recalcula o estado derivado em uma sequência escolhida e deve bater com o digest da projeção confirmada.</p>
+        <h3>Envelope de evento</h3><pre><code>schema_version
+sequence
+ordinal
+event_id
+event_type
+occurred_at
+entity_id
+graph_revision
+payload</code></pre>
+        <p>Ordinais de evento são strings decimais positivas canônicas interpretadas numericamente, ou o sentinela reservado <code>END_OF_TRANSACTION</code>. Um cursor é <code>{ledger_id, schema_version, sequence, ordinal}</code>. Um snapshot na sequência <code>S</code> retorna <code>resume_cursor = {ledger_id, schema_version, sequence: S, ordinal: END_OF_TRANSACTION}</code>. Um cursor no meio da transação retoma em <code>(sequence == S and ordinal_num &gt; k)</code> ou em qualquer sequência posterior. Um ledger divergente após restauração/substituição retorna <code>resync_required</code>; um reinício do daemon no mesmo ledger emite um evento informativo de época de dono sem invalidar o cursor.</p>
+        <ul>
+          <li>Commits sem evento e eventos filtrados podem criar lacunas de sequência.</li>
+          <li>IDs de evento duplicados são suprimidos; esquema incompatível força recarga do snapshot.</li>
+          <li>Histórico mais antigo que a retenção retorna <code>resync_required</code>.</li>
+          <li>Eventos são retidos por pelo menos 30 dias e 10.000 eventos; a compactação registra a fronteira de replay.</li>
+          <li>O atraso p95 entre commit e publicação na UI é de no máximo 2 segundos no host local.</li>
+        </ul>
+      </section>

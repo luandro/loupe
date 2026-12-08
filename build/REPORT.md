@@ -4,8 +4,8 @@ Chapters: 14 · Views: 14 · Portals: 13 · Animations: 16
 
 ## pt-BR
 
-- 00: purpose=stale, topology=stale, ownership=missing, execution-model=missing, acceptance=missing, sources=missing
-- 01: diagram=missing, contracts=missing, identity=missing, ledger=missing, reducer=missing, launch=missing, projections=missing, migrations=missing, diagnostics=missing, acceptance=missing, sources=missing
+- 00: purpose=stale, topology=stale
+- 01: diagram=stale
 - 02: scope=missing, diagram=missing, inventory=missing, discovery=missing, capabilities=missing, setup=missing, generation=missing, drift=missing, security=missing, acceptance=missing, sources=missing, open=missing
 - 03: scope=missing, diagram=missing, envelope=missing, freshness=missing, sources=missing, ordering=missing, telemetry=missing, cursors=missing, health=missing, metrics=missing, acceptance=missing, research=missing, open=missing
 - 04: scope=missing, diagram=missing, dimensions=missing, windows=missing, reservation=missing, headroom=missing, settlement=missing, reset=missing, capacity=missing, stale=missing, economy=missing, acceptance=missing, sources=missing, open=missing
