@@ -90,5 +90,9 @@
   "dashboard.actions": "Long-term actions",
   "dashboard.steps": "Steps",
   "dashboard.chapters": "Chapters",
-  "dashboard.noSignal": "Live feed unavailable"
+  "dashboard.noSignal": "Live feed unavailable",
+  "flow.05.authorize": "05 · issue to launch",
+  "flow.05.authorize.caption": "Poll, authorize, triage, specify, approve, queue, recheck, launch.",
+  "flow.11.unknown": "11 · ambiguous effect",
+  "flow.11.unknown.caption": "A merge intent is sent; an ambiguous answer blocks duplicates and reconciles with the destination."
 }

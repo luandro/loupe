@@ -918,6 +918,238 @@
           "text": "flow.01.intent.caption"
         }
       ]
+    },
+    {
+      "id": "05-authorize-launch",
+      "view": "05",
+      "title": "flow.05.authorize",
+      "autoplay": true,
+      "loop": true,
+      "tokens": 1,
+      "steps": [
+        {
+          "at": "POLL",
+          "dwell": 0.5
+        },
+        {
+          "edge": [
+            "POLL",
+            "AUTH"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "AUTH",
+          "dwell": 0.5
+        },
+        {
+          "edge": [
+            "AUTH",
+            "TRIAGE"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "TRIAGE",
+          "dwell": 0.5
+        },
+        {
+          "edge": [
+            "TRIAGE",
+            "RISK"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "RISK",
+          "dwell": 0.5
+        },
+        {
+          "edge": [
+            "RISK",
+            "DRAFT"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "DRAFT",
+          "dwell": 0.5
+        },
+        {
+          "edge": [
+            "DRAFT",
+            "REVIEW"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "REVIEW",
+          "dwell": 0.6
+        },
+        {
+          "edge": [
+            "REVIEW",
+            "APPROVE"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "APPROVE",
+          "dwell": 0.7
+        },
+        {
+          "edge": [
+            "APPROVE",
+            "GRAPH"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "GRAPH",
+          "dwell": 0.4
+        },
+        {
+          "edge": [
+            "GRAPH",
+            "QUEUE"
+          ],
+          "travel": 0.4
+        },
+        {
+          "at": "QUEUE",
+          "dwell": 0.4
+        },
+        {
+          "edge": [
+            "QUEUE",
+            "RECHECK"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "RECHECK",
+          "dwell": 0.5
+        },
+        {
+          "edge": [
+            "RECHECK",
+            "LAUNCH"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "LAUNCH",
+          "dwell": 0.7
+        }
+      ],
+      "focus": [
+        {
+          "node": "APPROVE"
+        },
+        {
+          "node": "LAUNCH"
+        }
+      ],
+      "captions": [
+        {
+          "at": 0,
+          "text": "flow.05.authorize.caption"
+        }
+      ]
+    },
+    {
+      "id": "11-effect-unknown",
+      "view": "11",
+      "title": "flow.11.unknown",
+      "autoplay": true,
+      "loop": true,
+      "tokens": 1,
+      "steps": [
+        {
+          "at": "CAND",
+          "dwell": 0.5
+        },
+        {
+          "edge": [
+            "CAND",
+            "INTENT"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "INTENT",
+          "dwell": 0.6
+        },
+        {
+          "edge": [
+            "INTENT",
+            "PRE"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "PRE",
+          "dwell": 0.5
+        },
+        {
+          "edge": [
+            "PRE",
+            "SEND"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "SEND",
+          "dwell": 0.5
+        },
+        {
+          "edge": [
+            "SEND",
+            "RESP"
+          ],
+          "travel": 0.4
+        },
+        {
+          "at": "RESP",
+          "dwell": 0.6
+        },
+        {
+          "edge": [
+            "RESP",
+            "UNKNOWN"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "UNKNOWN",
+          "dwell": 0.8
+        },
+        {
+          "edge": [
+            "UNKNOWN",
+            "RECON"
+          ],
+          "travel": 0.6
+        },
+        {
+          "at": "RECON",
+          "dwell": 0.8
+        }
+      ],
+      "focus": [
+        {
+          "node": "UNKNOWN"
+        },
+        {
+          "node": "RECON"
+        }
+      ],
+      "captions": [
+        {
+          "at": 0,
+          "text": "flow.11.unknown.caption"
+        }
+      ]
     }
   ],
   "extensions": [

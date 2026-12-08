@@ -90,5 +90,9 @@
   "dashboard.actions": "Ações de longo prazo",
   "dashboard.steps": "Passos",
   "dashboard.chapters": "Capítulos",
-  "dashboard.noSignal": "Feed ao vivo indisponível"
+  "dashboard.noSignal": "Feed ao vivo indisponível",
+  "flow.05.authorize": "05 · da issue ao lançamento",
+  "flow.05.authorize.caption": "Consulta, autoriza, triagem, especifica, aprova, enfileira, reconfere, lança.",
+  "flow.11.unknown": "11 · efeito ambíguo",
+  "flow.11.unknown.caption": "Uma intenção de merge é enviada; uma resposta ambígua bloqueia duplicatas e reconcilia com o destino."
 }

@@ -1,6 +1,6 @@
 # Loupe build report
 
-Chapters: 14 · Views: 14 · Portals: 13 · Animations: 4
+Chapters: 14 · Views: 14 · Portals: 13 · Animations: 6
 
 ## pt-BR
 
