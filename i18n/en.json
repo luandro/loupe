@@ -94,5 +94,9 @@
   "flow.05.authorize": "05 · issue to launch",
   "flow.05.authorize.caption": "Poll, authorize, triage, specify, approve, queue, recheck, launch.",
   "flow.11.unknown": "11 · ambiguous effect",
-  "flow.11.unknown.caption": "A merge intent is sent; an ambiguous answer blocks duplicates and reconciles with the destination."
+  "flow.11.unknown.caption": "A merge intent is sent; an ambiguous answer blocks duplicates and reconciles with the destination.",
+  "flow.06.plan": "06 · plan to lanes",
+  "flow.06.plan.caption": "Plan a DAG, claim, lease, run lanes, integrate, verify the combined candidate.",
+  "flow.10.review": "10 · verify and review",
+  "flow.10.review.caption": "Validate the input manifest, build in a sandbox, verify separately, review the exact candidate, then accept or repair."
 }

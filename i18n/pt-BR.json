@@ -94,5 +94,9 @@
   "flow.05.authorize": "05 · da issue ao lançamento",
   "flow.05.authorize.caption": "Consulta, autoriza, triagem, especifica, aprova, enfileira, reconfere, lança.",
   "flow.11.unknown": "11 · efeito ambíguo",
-  "flow.11.unknown.caption": "Uma intenção de merge é enviada; uma resposta ambígua bloqueia duplicatas e reconcilia com o destino."
+  "flow.11.unknown.caption": "Uma intenção de merge é enviada; uma resposta ambígua bloqueia duplicatas e reconcilia com o destino.",
+  "flow.06.plan": "06 · do plano às faixas",
+  "flow.06.plan.caption": "Planeja um DAG, reivindica, arrenda, roda faixas, integra, verifica o candidato combinado.",
+  "flow.10.review": "10 · verificar e revisar",
+  "flow.10.review.caption": "Valida o manifesto de entrada, constrói em sandbox, verifica separadamente, revisa o candidato exato e então aceita ou repara."
 }

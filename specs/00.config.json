@@ -1150,6 +1150,230 @@
           "text": "flow.11.unknown.caption"
         }
       ]
+    },
+    {
+      "id": "06-plan-lanes",
+      "view": "06",
+      "title": "flow.06.plan",
+      "autoplay": true,
+      "loop": true,
+      "tokens": 1,
+      "steps": [
+        {
+          "at": "ISSUE",
+          "dwell": 0.5
+        },
+        {
+          "edge": [
+            "ISSUE",
+            "PLAN"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "PLAN",
+          "dwell": 0.6
+        },
+        {
+          "edge": [
+            "PLAN",
+            "CLAIM"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "CLAIM",
+          "dwell": 0.5
+        },
+        {
+          "edge": [
+            "CLAIM",
+            "CHECK"
+          ],
+          "travel": 0.4
+        },
+        {
+          "at": "CHECK",
+          "dwell": 0.6
+        },
+        {
+          "edge": [
+            "CHECK",
+            "LEASE"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "LEASE",
+          "dwell": 0.6
+        },
+        {
+          "edge": [
+            "LEASE",
+            "LANES"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "LANES",
+          "dwell": 0.7
+        },
+        {
+          "edge": [
+            "LANES",
+            "INTEGRATE"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "INTEGRATE",
+          "dwell": 0.6
+        },
+        {
+          "edge": [
+            "INTEGRATE",
+            "RESULT"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "RESULT",
+          "dwell": 0.8
+        }
+      ],
+      "focus": [
+        {
+          "node": "LEASE"
+        },
+        {
+          "node": "RESULT"
+        }
+      ],
+      "captions": [
+        {
+          "at": 0,
+          "text": "flow.06.plan.caption"
+        }
+      ]
+    },
+    {
+      "id": "10-verify-review",
+      "view": "10",
+      "title": "flow.10.review",
+      "autoplay": true,
+      "loop": true,
+      "tokens": 1,
+      "steps": [
+        {
+          "at": "INPUT",
+          "dwell": 0.5
+        },
+        {
+          "edge": [
+            "INPUT",
+            "WORKER"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "WORKER",
+          "dwell": 0.6
+        },
+        {
+          "edge": [
+            "WORKER",
+            "INGEST"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "INGEST",
+          "dwell": 0.5
+        },
+        {
+          "edge": [
+            "INGEST",
+            "TEST"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "TEST",
+          "dwell": 0.7
+        },
+        {
+          "edge": [
+            "TEST",
+            "RESULTS"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "RESULTS",
+          "dwell": 0.5
+        },
+        {
+          "edge": [
+            "RESULTS",
+            "REVIEW"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "REVIEW",
+          "dwell": 0.8
+        },
+        {
+          "edge": [
+            "REVIEW",
+            "FINDINGS"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "FINDINGS",
+          "dwell": 0.6
+        },
+        {
+          "edge": [
+            "FINDINGS",
+            "GATE"
+          ],
+          "travel": 0.4
+        },
+        {
+          "at": "GATE",
+          "dwell": 0.8
+        },
+        {
+          "edge": [
+            "GATE",
+            "CANDIDATE"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "CANDIDATE",
+          "dwell": 0.8
+        }
+      ],
+      "focus": [
+        {
+          "node": "TEST"
+        },
+        {
+          "node": "REVIEW"
+        },
+        {
+          "node": "GATE"
+        }
+      ],
+      "captions": [
+        {
+          "at": 0,
+          "text": "flow.10.review.caption"
+        }
+      ]
     }
   ],
   "extensions": [
