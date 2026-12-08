@@ -26,3 +26,84 @@
           <li>Quais métricas disparam a adição de complexidade: custo por tarefa aceita, defeitos escapados, reversões, latência p95, taxa de conflito ou latência de aprovação?</li>
         </ul>
       </section>
+<section id="purpose" data-source-hash="d52cc4a14109a5ee">
+        <h2>1. Propósito, metas e não-metas</h2>
+        <p>A fábrica transforma issues autorizadas em pull requests pequenos e verificados e os integra sem um humano em cada turno. Ela descobre harnesses, observa rotas e capacidade, rotula e dimensiona issues com modelos baratos, planeja uma pequena mudança, constrói-a no modelo qualificado mais barato, verifica-a com as checagens do repositório, revisa-a com modelos sêniores em escalada e reconcilia o merge. Humanos criam funcionalidades e escrevem especificações; a fábrica roda o laço.</p>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Metas (os critérios de desempate)</h3>
+            <ul>
+              <li>O mais simples possível: um host, um escritor, uma autoridade.</li>
+              <li>Fácil para humanos entenderem: uma pessoa domina o laço.</li>
+              <li>O mais econômico possível: grátis e barato primeiro; sêniores servem de portão.</li>
+              <li>O mais autônomo possível: modelos baratos rotulam e roteiam.</li>
+              <li>Nunca sacrificar a qualidade: escale ou espere, nunca rebaixe.</li>
+              <li>Pull requests pequenos, sempre: o menor trecho revisável.</li>
+            </ul>
+            <p class="small">Lista completa em <a href="../GOALS.md">GOALS.md</a>; nomes em <a href="../GLOSSARY.md">GLOSSARY.md</a>.</p>
+          </div>
+          <div class="card">
+            <h3>Não-metas (v1)</h3>
+            <ul>
+              <li>Faixas paralelas dentro de um repositório.</li>
+              <li>Auto-merge para mudanças de alto risco; deploy autônomo.</li>
+              <li>UI pública multiusuário ou modos de autenticação.</li>
+              <li>Faixas de capacidade, roteamento aprendido, conjuntos canário.</li>
+              <li>Liquidação exata de cota; protocolo de outbox, replay, época/fence/permissão.</li>
+              <li>Atestações SLSA/in-toto como pré-condição de merge.</li>
+              <li>Reconstruir descoberta de rotas grátis, elegibilidade, extração ou decisões.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+<section id="invariants" data-source-hash="6a898eb30441897a">
+        <h2>4. Invariantes globais</h2>
+        <ol>
+          <li>Todo despacho e efeito privilegiado tem autorização vigente para a revisão exata da issue, repositório, operação e geração de política.</li>
+          <li>Todo lançamento de worker tem um registro durável de tentativa escrito antes do lançamento; ao reiniciar, a árvore de processos antiga é drenada ou quarentenada antes de uma substituta.</li>
+          <li>Workers e verificadores permanecem dentro dos limites atribuídos de filesystem, processo, credencial e egresso inspecionado; workers nunca detêm credenciais do host e nunca fazem merge, push ou deploy.</li>
+          <li>Sucesso do worker não é aceitação: o plano de controle roda as checagens do repositório na base e no candidato, e o revisor recebe critérios, diff e saída das checagens — não o resumo do implementador.</li>
+          <li>Evidência de aceitação e liberação se vincula ao commit exato do candidato; qualquer mudança no candidato reinicia checagens e revisão.</li>
+          <li>Uma tarefa só começa quando há um modelo disponível que supera seu piso de avaliação e de risco; caso contrário, ela espera. Nenhum estágio rebaixa silenciosamente para esconder uma falha.</li>
+          <li>Efeitos externos ambíguos permanecem não resolvidos até que a reconciliação autoritativa do destino estabeleça o desfecho.</li>
+          <li>Todo estado visível no dashboard mapeia para estado confirmado e representa frescor, atraso e incerteza com precisão; o custo por mudança aceita inclui tentativas falhas, reparo e revisão.</li>
+          <li>Cada responsabilidade migrada tem exatamente um escritor ativo e um caminho de rollback testado.</li>
+        </ol>
+      </section>
+<section id="topology" data-source-hash="e0db35df3ba6e004">
+        <h2>2. Topologia e zonas de confiança</h2>
+        <figure class="diagram">
+          <img src="diagrams/00-architecture-v2.svg" alt="Issues fluem de pessoas, Sentry e manutenção pela entrada, clairic, clef, criador de spec, roteador, sandbox, verificador, revisão, auto-merge, efeitos e dashboard. Uma legenda explica cores e regras de operação.">
+          <figcaption>O laço v1 (alto nível). SQLite é a única autoridade mutável; sistemas externos são alcançados por adaptadores estreitos e intenções duráveis.</figcaption>
+        </figure>
+        <figure class="diagram">
+          <img src="diagrams/00-architecture-map.svg" alt="Mapa detalhado: dez estágios numerados da Entrada à Observação, codificados por cor conforme a zona de confiança, com a escada de revisão, armazéns de dados, faixa de reparo/estacionamento e um raro portão humano de merge nas laterais, além de legenda e regras de operação.">
+          <figcaption>Mapa detalhado (gerado de <code>architecture/model.json</code> por <code>scripts/render_architecture.py</code>). Siga os estágios numerados 1–10 de cima para baixo; a cor mostra a zona de confiança. Esta é a fonte única do diagrama — edite o modelo e re-renderize.</figcaption>
+        </figure>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Zona</th><th>Componentes</th><th>Regra de confiança</th></tr></thead>
+            <tbody>
+              <tr><td>Plano do operador</td><td>Revisão de setup, CLI, dashboard, edições de política e registro, acesso a artefatos</td><td>Autenticado, auditado, menor privilégio; nunca montado nos workers.</td></tr>
+              <tr><td>Plano de controle</td><td>Redutor, agendador, roteador, coordenador do verificador, executor de efeitos</td><td>Escritor único; transições determinísticas; nenhum código controlado pelo candidato no contexto do host.</td></tr>
+              <tr><td>Plano não confiável</td><td>Sandboxes de worker e verificador, conteúdo do repositório, prompts, artefatos</td><td>Sem credenciais ambientes, sem rede direta, recursos limitados, tratado como entrada hostil.</td></tr>
+              <tr><td>Plano do broker</td><td>Guarda de egresso e broker de credenciais com escopo</td><td>Único caminho para destinos externos; política de payload e operação aplicada antes do TLS do provedor.</td></tr>
+              <tr><td>Autoridades externas</td><td>GitHub, Sentry, codexbar, fontes de modelos grátis, provedores de modelo, serviços de revisão</td><td>Leitura/escrita apenas por adaptadores versionados; reconciliação autoritativa para desfechos ambíguos.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout danger">
+          <strong>Regra de fronteira:</strong> uma worktree não é um sandbox, um contexto novo de modelo não é independência estatística, e um host/porta aprovado não é permissão para divulgar dados.
+        </div>
+      </section>
+<section id="failure" data-source-hash="2e4b3e06613e9ad7">
+        <h2>7. Falha e recuperação</h2>
+        <ul>
+          <li>Transições do redutor são puras; ações externas são intenções duráveis executadas por um runner separado.</li>
+          <li>A recuperação drena ou quarentena a árvore de processos antiga antes de lançar uma substituta.</li>
+          <li>Tentativas ao-menos-uma-vez só são seguras com efeitos idempotentes e recibos duráveis.</li>
+          <li>Retentativas têm um único dono, limites determinísticos, prazos e agendas persistidas; camadas aninhadas de retentativa são proibidas.</li>
+          <li>Espera humana é um estado durável normal, com token de decisão tipado, expiração e política de escalada.</li>
+          <li>Desconhecido nunca significa falhou, teve sucesso, cota não usada ou seguro para retentar; um efeito remoto que expirou permanece não resolvido até ser conferido contra o destino.</li>
+        </ul>
+      </section>

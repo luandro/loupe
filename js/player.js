@@ -30,7 +30,7 @@
 
   function setView(route) {
     if (!bar) return;
-    var anims = animationsFor(route.view);
+    var anims = (L.graph.isMapMode && L.graph.isMapMode()) ? [] : animationsFor(route.view);
     bar.hidden = !anims.length;
     if (route.view !== currentView) {
       currentView = route.view;

@@ -349,6 +349,16 @@ def render_smoke():
     return html.replace("</body>", "<script>\n" + script + "\n</script>\n</body>")
 
 
+
+def embedded_map():
+    """The rendered map SVG with its own CSS/script stripped: Loupe drives it."""
+    svg = (ROOT / "specs" / "diagrams" / "00-architecture-map.svg").read_text()
+    svg = re.sub(r"<style>.*?</style>", "", svg, flags=re.S)
+    svg = re.sub(r"<script>.*?</script>", "", svg, flags=re.S)
+    svg = re.sub(r'<g id="speedctl".*?</g>', "", svg, flags=re.S)
+    return svg
+
+
 def lint_flows(cfg, graph):
     """A flow may only walk nodes and edges that the view actually contains."""
     errors = []
@@ -434,6 +444,7 @@ def build():
         x, y = positions[ch["id"]]
         graph["chapters"].append({"id": ch["id"], "slug": ch["slug"], "zone": ch["zone"],
                                   "x": x, "y": y, "r": radii[ch["id"]],
+                                  "diagram": ch.get("diagram"),
                                   "title": content_en[ch["id"]]["title"],
                                   "titleKey": f"chapter.{ch['id']}.title"})
     zone_bounds = {}
@@ -514,12 +525,14 @@ def build():
 
     spec_css = (ROOT / "specs" / "assets" / "spec.css").read_text()
     api_cfg = {k: cfg[k] for k in ("schemaVersion", "system", "locales", "zones",
-                                  "speedControl", "graph") if k in cfg}
+                                  "speedControl", "graph", "dashboard") if k in cfg}
     api_cfg["animations"] = cfg.get("animations", [])
+    api_cfg["runtimePrefix"] = REL
 
     files = {
         "config.js": bundle("config", api_cfg),
         "graph.js": bundle("graph", graph),
+        "map.js": bundle("map", embedded_map()),
         "content.en.js": bundle("content", {"locale": "en", "chapters": content_en}),
         "i18n.js": bundle("i18n", i18n),
         "extensions.js": bundle("extensions", extensions),

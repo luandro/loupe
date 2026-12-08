@@ -934,5 +934,289 @@
       "trust": "script",
       "sha256": "8a881c18fda94d9af793d169a032265a266b10e1fd2d1b2b4d995866aedb40e1"
     }
-  ]
+  ],
+  "dashboard": {
+    "title": "dashboard.title",
+    "live": {
+      "mode": "demo",
+      "note": "demo snapshot; loupe/state/latest.js (gitignored) or ?live=<http(s) url> may supply the same shape",
+      "observedAt": "2026-12-08T09:58:00Z",
+      "loops": {
+        "input": {
+          "status": "idle",
+          "counts": {
+            "queued": 3,
+            "running": 0,
+            "blocked": 0
+          },
+          "currentItem": null,
+          "lastEvent": "3 sources watched"
+        },
+        "intake": {
+          "status": "done",
+          "counts": {
+            "queued": 0,
+            "running": 0,
+            "blocked": 0
+          },
+          "currentItem": null,
+          "lastEvent": "12 issues triaged"
+        },
+        "spec": {
+          "status": "running",
+          "counts": {
+            "queued": 1,
+            "running": 2,
+            "blocked": 0
+          },
+          "currentItem": "issue #42 spec",
+          "lastEvent": "EGM round 2"
+        },
+        "plan": {
+          "status": "waiting",
+          "counts": {
+            "queued": 4,
+            "running": 0,
+            "blocked": 0
+          },
+          "currentItem": "task graph #42",
+          "lastEvent": "waiting for a qualified planner"
+        },
+        "build": {
+          "status": "running",
+          "counts": {
+            "queued": 1,
+            "running": 3,
+            "blocked": 0
+          },
+          "currentItem": "lane 2 candidate",
+          "lastEvent": "candidate verified on the exact commit"
+        },
+        "review": {
+          "status": "waiting",
+          "counts": {
+            "queued": 1,
+            "running": 0,
+            "blocked": 0
+          },
+          "currentItem": "PR #77",
+          "lastEvent": "escalated to a senior reviewer"
+        },
+        "cleanup": {
+          "status": "idle",
+          "counts": {
+            "queued": 0,
+            "running": 0,
+            "blocked": 0
+          },
+          "currentItem": null,
+          "lastEvent": "context update proposed"
+        }
+      },
+      "events": [
+        {
+          "at": "09:58",
+          "stage": "build",
+          "text": "candidate verified on the exact commit"
+        },
+        {
+          "at": "09:52",
+          "stage": "review",
+          "text": "escalated to a senior reviewer"
+        },
+        {
+          "at": "09:47",
+          "stage": "cleanup",
+          "text": "context update proposed"
+        }
+      ]
+    },
+    "stages": [
+      {
+        "id": "input",
+        "label": "dashboard.input",
+        "nodes": [
+          "sources",
+          "people",
+          "models",
+          "discovery"
+        ],
+        "steps": [
+          "GitHub issues",
+          "Sentry alerts",
+          "maintenance crons"
+        ],
+        "chapters": [
+          "05",
+          "02"
+        ],
+        "artifacts": [
+          "authorized issue record",
+          "source provenance"
+        ],
+        "actions": [
+          "source freshness",
+          "registry learning"
+        ]
+      },
+      {
+        "id": "intake",
+        "label": "dashboard.intake",
+        "nodes": [
+          "intake",
+          "budget"
+        ],
+        "steps": [
+          "classify",
+          "extract",
+          "route"
+        ],
+        "chapters": [
+          "05",
+          "04",
+          "07"
+        ],
+        "artifacts": [
+          "triage record",
+          "risk and size tier",
+          "selected route"
+        ],
+        "actions": [
+          "eval map update",
+          "budget reservation"
+        ]
+      },
+      {
+        "id": "spec",
+        "label": "dashboard.spec",
+        "nodes": [
+          "spec"
+        ],
+        "steps": [
+          "grill / EGM",
+          "product spec",
+          "technical spec"
+        ],
+        "chapters": [
+          "05"
+        ],
+        "artifacts": [
+          "spec document",
+          "acceptance criteria",
+          "human approval token"
+        ],
+        "actions": [
+          "context update proposals"
+        ]
+      },
+      {
+        "id": "plan",
+        "label": "dashboard.plan",
+        "nodes": [
+          "route",
+          "pr"
+        ],
+        "steps": [
+          "break into smaller tasks",
+          "organize lanes of work"
+        ],
+        "chapters": [
+          "06"
+        ],
+        "artifacts": [
+          "task graph",
+          "lane assignment",
+          "claims and leases"
+        ],
+        "actions": [
+          "retry policy",
+          "schedule"
+        ]
+      },
+      {
+        "id": "build",
+        "label": "dashboard.build",
+        "nodes": [
+          "build",
+          "verify",
+          "adapters",
+          "guard",
+          "creds"
+        ],
+        "steps": [
+          "per-lane orchestration",
+          "sandboxed build",
+          "repository checks"
+        ],
+        "chapters": [
+          "08",
+          "09",
+          "10"
+        ],
+        "artifacts": [
+          "candidate commit",
+          "check output",
+          "evidence manifest"
+        ],
+        "actions": [
+          "attempt journal",
+          "credential scoping"
+        ]
+      },
+      {
+        "id": "review",
+        "label": "dashboard.review",
+        "nodes": [
+          "review",
+          "merge"
+        ],
+        "steps": [
+          "scales with complexity",
+          "scales with confidence"
+        ],
+        "chapters": [
+          "07",
+          "10",
+          "11"
+        ],
+        "artifacts": [
+          "review verdicts",
+          "merge authorization"
+        ],
+        "actions": [
+          "escalation ladder",
+          "park when unqualified"
+        ]
+      },
+      {
+        "id": "cleanup",
+        "label": "dashboard.cleanup",
+        "nodes": [
+          "reflection",
+          "effect",
+          "observe",
+          "dashboard"
+        ],
+        "steps": [
+          "update docs and context files",
+          "organize artifacts into the visual history"
+        ],
+        "chapters": [
+          "06",
+          "11",
+          "03",
+          "13"
+        ],
+        "artifacts": [
+          "merged PR",
+          "updated docs and context",
+          "artifact index"
+        ],
+        "actions": [
+          "eval map",
+          "retention and cost"
+        ]
+      }
+    ]
+  }
 }

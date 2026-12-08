@@ -219,6 +219,40 @@ body.outline-open #outline, #outline:focus-within { transform: none; opacity: 1;
 #outline [role="treeitem"].sel { background: var(--accent-soft); }
 #outline .tw { color: var(--muted); }
 
+/* authored map */
+.arch-node { cursor: pointer; }
+.arch-node:hover > rect:first-of-type { stroke-width: 3.5; }
+.arch-node.selected > rect:first-of-type { stroke: var(--token); stroke-width: 4; }
+.arch-node.flow-highlight > rect:first-of-type { stroke: var(--token); stroke-width: 5; }
+.live-badge { cursor: pointer; }
+
+/* dashboard lens */
+#dashboard { margin-top: 14px; border-top: 1px solid var(--border); padding-top: 10px; }
+.stage-flow { display: flex; flex-direction: column; }
+.stage-card {
+  display: flex; align-items: center; gap: 7px; width: 100%;
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px;
+  padding: 5px 8px; cursor: pointer; text-align: left;
+}
+.stage-card:hover { background: var(--surface-3); }
+.stage-card strong { font-size: 12.5px; }
+.stage-card .count { margin-left: auto; font-variant-numeric: tabular-nums; color: var(--muted); font-size: 11px; }
+.stage-card .stage-status { font-size: 10px; color: var(--muted); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: #9ca3af; flex: none; }
+.dot.running { background: #d97706; box-shadow: 0 0 0 3px rgba(217,119,6,.18); }
+.dot.waiting { background: #be3455; }
+.dot.done { background: #13795b; }
+.dot.blocked { background: #b42318; }
+.stage-link { text-align: center; color: var(--muted); font-size: 10px; line-height: 14px; }
+.stage-row.open .stage-card { border-color: var(--token); }
+.stage-detail { border-left: 2px solid var(--border); margin: 4px 0 4px 4px; padding: 4px 0 4px 10px; font-size: 11.5px; }
+.stage-detail .chips { margin: 2px 0 6px; }
+.stage-detail img { max-width: 100%; max-height: 110px; border: 1px solid var(--border); border-radius: 6px; background: #fff; margin: 3px 0; }
+.stage-detail h4 { margin: 6px 0 2px; font-size: 10px; text-transform: uppercase; letter-spacing: .4px; color: var(--muted); }
+.stage-detail ul { margin: 0 0 4px; padding-left: 14px; }
+.live-events { font-size: 11px; }
+.inner-node.flow-highlight rect { stroke: var(--token); stroke-width: 3.5; }
+
 /* responsive */
 @media (max-width: 1100px) {
   #inspector { width: 280px; }

@@ -7,6 +7,7 @@ window.Loupe = window.Loupe || {};
   // Registrars used by the generated build/*.js bundles.
   L.data.config = function (payload) { L.data.config.payload = payload; };
   L.data.graph = function (payload) { L.data.graph.payload = payload; };
+  L.data.map = function (payload) { L.data.map.payload = payload; };
   L.data.content = function (payload) {
     L.data.content.map = L.data.content.map || {};
     L.data.content.map[payload.locale] = payload.chapters;

@@ -3,155 +3,210 @@
 <rect width="1760" height="1822" fill="#ffffff"/>
 <text x="880.0" y="54" text-anchor="middle" font-size="26" font-weight="800" fill="#111827">Software Factory — Detailed Architecture (v1)</text>
 <text x="880.0" y="82" text-anchor="middle" font-size="14" fill="#6b7280">Follow the numbered stages 1 to 10 top to bottom. Columns left→right: operator · control · broker · external.</text>
-<line x1="565" y1="252" x2="565" y2="310" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#arw)"/>
-<line x1="565" y1="402" x2="565" y2="460" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#arw)"/>
-<line x1="565" y1="552" x2="565" y2="610" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#arw)"/>
-<line x1="565" y1="702" x2="565" y2="760" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#arw)"/>
-<line x1="730" y1="792" x2="860" y2="874" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#arw)"/>
-<line x1="860" y1="888" x2="730" y2="935" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#arw)"/>
-<line x1="565" y1="1002" x2="565" y2="1060" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#arw)"/>
-<line x1="565" y1="1152" x2="565" y2="1210" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#arw)"/>
-<line x1="565" y1="1302" x2="565" y2="1360" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#arw)"/>
-<line x1="565" y1="1452" x2="565" y2="1510" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#arw)"/>
-<polyline points="400,1556 12,1556 12,146 565,146 565,160" fill="none" stroke="#9ca3af" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#arw)"/>
-<line x1="180" y1="238" x2="180" y2="309" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#arw)"/>
-<line x1="180" y1="373" x2="180" y2="598" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#arw)"/>
-<line x1="1270" y1="206" x2="730" y2="199" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#arw)"/>
-<polyline points="730,356 746,356 746,206 730,206" fill="none" stroke="#9ca3af" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#arw)"/>
-<line x1="730" y1="213" x2="860" y2="486" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#arw)"/>
-<line x1="730" y1="356" x2="860" y2="494" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#arw)"/>
-<line x1="730" y1="656" x2="860" y2="502" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#arw)"/>
-<line x1="730" y1="949" x2="860" y2="510" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#arw)"/>
-<line x1="730" y1="1406" x2="860" y2="518" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#arw)"/>
-<line x1="1000" y1="538" x2="1000" y2="624" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#arw)"/>
-<polyline points="1140,656 1156,656 1156,956 1140,956" fill="none" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#arw)"/>
-<line x1="1000" y1="988" x2="1000" y2="1059" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#arw)"/>
-<line x1="1140" y1="1077" x2="1270" y2="356" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#arw)"/>
-<line x1="1140" y1="1091" x2="1270" y2="656" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#arw)"/>
-<line x1="1140" y1="1105" x2="1270" y2="956" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#arw)"/>
-<line x1="400" y1="956" x2="330" y2="1146" stroke="#9ca3af" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#arw)"/>
-<line x1="400" y1="1099" x2="330" y2="1159" stroke="#9ca3af" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#arw)"/>
-<line x1="330" y1="1173" x2="400" y2="1113" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#arw)"/>
-<polyline points="330,1186 346,1186 346,1316 762,1316 762,1446 860,1446" fill="none" stroke="#9ca3af" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#arw)"/>
-<line x1="730" y1="1249" x2="1270" y2="1324" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#arw)"/>
-<polyline points="1270,1338 1172,1338 1172,1300 778,1300 778,1263 730,1263" fill="none" stroke="#9ca3af" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#arw)"/>
-<polyline points="730,1106 794,1106 794,506 730,506" fill="none" stroke="#9ca3af" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#arw)"/>
-<line x1="730" y1="806" x2="860" y2="1332" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#arw)"/>
-<line x1="730" y1="963" x2="860" y2="1346" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#arw)"/>
-<line x1="860" y1="1360" x2="730" y2="499" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#arw)"/>
-<line x1="1000" y1="1378" x2="1000" y2="1434" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#arw)"/>
-<line x1="730" y1="977" x2="860" y2="1456" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#arw)"/>
-<line x1="730" y1="820" x2="860" y2="1466" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#arw)"/>
-<line x1="860" y1="1476" x2="730" y2="513" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#arw)"/>
-<polyline points="860,1486 810,1486 810,1198 362,1198 362,1009 330,1009" fill="none" stroke="#9ca3af" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#arw)"/>
-<polyline points="730,1406 826,1406 826,206 730,206" fill="none" stroke="#9ca3af" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#arw)"/>
-<line x1="330" y1="649" x2="400" y2="506" stroke="#9ca3af" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#arw)"/>
-<polyline points="860,526 842,526 842,594 378,594 378,663 330,663" fill="none" stroke="#9ca3af" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#arw)"/>
-<line x1="180" y1="714" x2="180" y2="774" stroke="#9ca3af" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#arw)"/>
-<line x1="330" y1="806" x2="400" y2="656" stroke="#9ca3af" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#arw)"/>
-<polyline points="330,656 394,656 394,1016 330,1016" fill="none" stroke="#9ca3af" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#arw)"/>
-<line x1="400" y1="1556" x2="330" y2="1023" stroke="#9ca3af" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#arw)"/>
+<line data-edge="intake->spec" x1="565" y1="252" x2="565" y2="310" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#arw)"/>
+<line data-edge="spec->route" x1="565" y1="402" x2="565" y2="460" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#arw)"/>
+<line data-edge="route->build" x1="565" y1="552" x2="565" y2="610" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#arw)"/>
+<line data-edge="build->verify" x1="565" y1="702" x2="565" y2="760" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#arw)"/>
+<line data-edge="verify->pr" x1="730" y1="792" x2="860" y2="874" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#arw)"/>
+<line data-edge="pr->review" x1="860" y1="888" x2="730" y2="935" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#arw)"/>
+<line data-edge="review->merge" x1="565" y1="1002" x2="565" y2="1060" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#arw)"/>
+<line data-edge="merge->effect" x1="565" y1="1152" x2="565" y2="1210" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#arw)"/>
+<line data-edge="effect->reflection" x1="565" y1="1302" x2="565" y2="1360" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#arw)"/>
+<line data-edge="reflection->observe" x1="565" y1="1452" x2="565" y2="1510" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#arw)"/>
+<polyline data-edge="observe->intake" points="400,1556 12,1556 12,146 565,146 565,160" fill="none" stroke="#9ca3af" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#arw)"/>
+<line data-edge="people->setup" x1="180" y1="238" x2="180" y2="309" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#arw)"/>
+<line data-edge="setup->data" x1="180" y1="373" x2="180" y2="598" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#arw)"/>
+<line data-edge="sources->intake" x1="1270" y1="206" x2="730" y2="199" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#arw)"/>
+<polyline data-edge="spec->intake" points="730,356 746,356 746,206 730,206" fill="none" stroke="#9ca3af" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#arw)"/>
+<line data-edge="intake->budget" x1="730" y1="213" x2="860" y2="486" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#arw)"/>
+<line data-edge="spec->budget" x1="730" y1="356" x2="860" y2="494" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#arw)"/>
+<line data-edge="build->budget" x1="730" y1="656" x2="860" y2="502" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#arw)"/>
+<line data-edge="review->budget" x1="730" y1="949" x2="860" y2="510" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#arw)"/>
+<line data-edge="reflection->budget" x1="730" y1="1406" x2="860" y2="518" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#arw)"/>
+<line data-edge="budget->adapters" x1="1000" y1="538" x2="1000" y2="624" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#arw)"/>
+<polyline data-edge="adapters->guard" points="1140,656 1156,656 1156,956 1140,956" fill="none" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#arw)"/>
+<line data-edge="guard->creds" x1="1000" y1="988" x2="1000" y2="1059" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#arw)"/>
+<line data-edge="creds->models" x1="1140" y1="1077" x2="1270" y2="356" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#arw)"/>
+<line data-edge="creds->freeroutes" x1="1140" y1="1091" x2="1270" y2="656" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#arw)"/>
+<line data-edge="creds->reviewers" x1="1140" y1="1105" x2="1270" y2="956" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#arw)"/>
+<line data-edge="review->human" x1="400" y1="956" x2="330" y2="1146" stroke="#9ca3af" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#arw)"/>
+<line data-edge="merge->human" x1="400" y1="1099" x2="330" y2="1159" stroke="#9ca3af" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#arw)"/>
+<line data-edge="human->merge" x1="330" y1="1173" x2="400" y2="1113" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#arw)"/>
+<polyline data-edge="human->park" points="330,1186 346,1186 346,1316 762,1316 762,1446 860,1446" fill="none" stroke="#9ca3af" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#arw)"/>
+<line data-edge="effect->github" x1="730" y1="1249" x2="1270" y2="1324" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#arw)"/>
+<polyline data-edge="github->effect" points="1270,1338 1172,1338 1172,1300 778,1300 778,1263 730,1263" fill="none" stroke="#9ca3af" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#arw)"/>
+<polyline data-edge="merge->route" points="730,1106 794,1106 794,506 730,506" fill="none" stroke="#9ca3af" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#arw)"/>
+<line data-edge="verify->repair" x1="730" y1="806" x2="860" y2="1332" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#arw)"/>
+<line data-edge="review->repair" x1="730" y1="963" x2="860" y2="1346" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#arw)"/>
+<line data-edge="repair->route" x1="860" y1="1360" x2="730" y2="499" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#arw)"/>
+<line data-edge="repair->park" x1="1000" y1="1378" x2="1000" y2="1434" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#arw)"/>
+<line data-edge="review->park" x1="730" y1="977" x2="860" y2="1456" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#arw)"/>
+<line data-edge="verify->park" x1="730" y1="820" x2="860" y2="1466" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#arw)"/>
+<line data-edge="park->route" x1="860" y1="1476" x2="730" y2="513" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#arw)"/>
+<polyline data-edge="park->dashboard" points="860,1486 810,1486 810,1198 362,1198 362,1009 330,1009" fill="none" stroke="#9ca3af" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#arw)"/>
+<polyline data-edge="reflection->intake" points="730,1406 826,1406 826,206 730,206" fill="none" stroke="#9ca3af" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#arw)"/>
+<line data-edge="data->route" x1="330" y1="649" x2="400" y2="506" stroke="#9ca3af" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#arw)"/>
+<polyline data-edge="budget->data" points="860,526 842,526 842,594 378,594 378,663 330,663" fill="none" stroke="#9ca3af" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#arw)"/>
+<line data-edge="data->recovery" x1="180" y1="714" x2="180" y2="774" stroke="#9ca3af" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#arw)"/>
+<line data-edge="recovery->build" x1="330" y1="806" x2="400" y2="656" stroke="#9ca3af" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#arw)"/>
+<polyline data-edge="data->dashboard" points="330,656 394,656 394,1016 330,1016" fill="none" stroke="#9ca3af" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#arw)"/>
+<line data-edge="observe->dashboard" x1="400" y1="1556" x2="330" y2="1023" stroke="#9ca3af" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#arw)"/>
+<g class="arch-node" data-node="intake">
 <rect x="400" y="160" width="330" height="92" rx="10" fill="#fef3c7" stroke="#a15c00" stroke-width="2"/>
 <circle cx="426" cy="190" r="15" fill="#a15c00"/>
 <text x="426" y="195" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">1</text>
 <text x="450" y="188" font-size="16" font-weight="700" fill="#172033">Intake</text>
 <text x="450" y="210" font-size="12" fill="#374151">clairic extracts fields; clef</text>
 <text x="450" y="227" font-size="12" fill="#374151">decides size, tier, risk</text>
+</g>
+<g class="arch-node" data-node="spec">
 <rect x="400" y="310" width="330" height="92" rx="10" fill="#fef3c7" stroke="#a15c00" stroke-width="2"/>
 <circle cx="426" cy="340" r="15" fill="#a15c00"/>
 <text x="426" y="345" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">2</text>
 <text x="450" y="338" font-size="16" font-weight="700" fill="#172033">Spec creator</text>
 <text x="450" y="360" font-size="12" fill="#374151">drafts the spec using EGM (human</text>
 <text x="450" y="377" font-size="12" fill="#374151">gate for proposed specs)</text>
+</g>
+<g class="arch-node" data-node="route">
 <rect x="400" y="460" width="330" height="92" rx="10" fill="#fef3c7" stroke="#a15c00" stroke-width="2"/>
 <circle cx="426" cy="490" r="15" fill="#a15c00"/>
 <text x="426" y="495" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">3</text>
 <text x="450" y="488" font-size="16" font-weight="700" fill="#172033">Router</text>
 <text x="450" y="510" font-size="12" fill="#374151">cheapest qualified model; escalate</text>
 <text x="450" y="527" font-size="12" fill="#374151">only if needed</text>
+</g>
+<g class="arch-node" data-node="build">
 <rect x="400" y="610" width="330" height="92" rx="10" fill="#ffe4e6" stroke="#be3455" stroke-width="2"/>
 <circle cx="426" cy="640" r="15" fill="#be3455"/>
 <text x="426" y="645" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">4</text>
 <text x="450" y="638" font-size="16" font-weight="700" fill="#172033">Sandbox build</text>
 <text x="450" y="660" font-size="12" fill="#374151">isolated worker; no host</text>
 <text x="450" y="677" font-size="12" fill="#374151">credentials</text>
+</g>
+<g class="arch-node" data-node="verify">
 <rect x="400" y="760" width="330" height="92" rx="10" fill="#ffe4e6" stroke="#be3455" stroke-width="2"/>
 <circle cx="426" cy="790" r="15" fill="#be3455"/>
 <text x="426" y="795" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">5</text>
 <text x="450" y="788" font-size="16" font-weight="700" fill="#172033">Verifier</text>
 <text x="450" y="810" font-size="12" fill="#374151">repository checks on the exact</text>
 <text x="450" y="827" font-size="12" fill="#374151">candidate (base + candidate)</text>
+</g>
+<g class="arch-node" data-node="review">
 <rect x="400" y="910" width="330" height="92" rx="10" fill="#fef3c7" stroke="#a15c00" stroke-width="2"/>
 <circle cx="426" cy="940" r="15" fill="#a15c00"/>
 <text x="426" y="945" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">6</text>
 <text x="450" y="938" font-size="16" font-weight="700" fill="#172033">Independent review</text>
 <text x="450" y="960" font-size="12" fill="#374151">escalation ladder, by risk</text>
+</g>
+<g class="arch-node" data-node="merge">
 <rect x="400" y="1060" width="330" height="92" rx="10" fill="#fef3c7" stroke="#a15c00" stroke-width="2"/>
 <circle cx="426" cy="1090" r="15" fill="#a15c00"/>
 <text x="426" y="1095" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">7</text>
 <text x="450" y="1088" font-size="16" font-weight="700" fill="#172033">Auto-merge</text>
 <text x="450" y="1110" font-size="12" fill="#374151">reviewers pass, no drift, base</text>
 <text x="450" y="1127" font-size="12" fill="#374151">unchanged</text>
+</g>
+<g class="arch-node" data-node="effect">
 <rect x="400" y="1210" width="330" height="92" rx="10" fill="#fef3c7" stroke="#a15c00" stroke-width="2"/>
 <circle cx="426" cy="1240" r="15" fill="#a15c00"/>
 <text x="426" y="1245" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">8</text>
 <text x="450" y="1238" font-size="16" font-weight="700" fill="#172033">Effects</text>
 <text x="450" y="1260" font-size="12" fill="#374151">reconcile the GitHub merge</text>
+</g>
+<g class="arch-node" data-node="reflection">
 <rect x="400" y="1360" width="330" height="92" rx="10" fill="#fef3c7" stroke="#a15c00" stroke-width="2"/>
 <circle cx="426" cy="1390" r="15" fill="#a15c00"/>
 <text x="426" y="1395" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">9</text>
 <text x="450" y="1388" font-size="16" font-weight="700" fill="#172033">Reflection</text>
 <text x="450" y="1410" font-size="12" fill="#374151">propose context/doc updates;</text>
 <text x="450" y="1427" font-size="12" fill="#374151">cleanup</text>
+</g>
+<g class="arch-node" data-node="observe">
 <rect x="400" y="1510" width="330" height="92" rx="10" fill="#fef3c7" stroke="#a15c00" stroke-width="2"/>
 <circle cx="426" cy="1540" r="15" fill="#a15c00"/>
 <text x="426" y="1545" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">10</text>
 <text x="450" y="1538" font-size="16" font-weight="700" fill="#172033">Observe</text>
 <text x="450" y="1560" font-size="12" fill="#374151">cost + quality scorecard feeds the</text>
 <text x="450" y="1577" font-size="12" fill="#374151">eval map</text>
+</g>
+<g class="arch-node" data-node="people">
 <rect x="30" y="174" width="300" height="64" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
 <text x="44" y="202" font-size="16" font-weight="700" fill="#172033">Owners and maintainers</text>
+</g>
+<g class="arch-node" data-node="setup">
 <rect x="30" y="309" width="300" height="64" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
 <text x="44" y="337" font-size="16" font-weight="700" fill="#172033">Setup and policy review</text>
+</g>
+<g class="arch-node" data-node="data">
 <rect x="30" y="598" width="300" height="117" rx="10" fill="#fef3c7" stroke="#a15c00" stroke-width="2"/>
 <text x="44" y="626" font-size="16" font-weight="700" fill="#172033">SQLite authority ·</text>
 <text x="44" y="646" font-size="16" font-weight="700" fill="#172033">~/.software-factory</text>
 <text x="44" y="668" font-size="12" fill="#4b5563">• attempt before launch</text>
 <text x="44" y="686" font-size="12" fill="#4b5563">• effect intents</text>
 <text x="44" y="706" font-size="12" fill="#4b5563">• eval map</text>
+</g>
+<g class="arch-node" data-node="recovery">
 <rect x="30" y="774" width="300" height="64" rx="10" fill="#fef3c7" stroke="#a15c00" stroke-width="2"/>
 <text x="44" y="802" font-size="16" font-weight="700" fill="#172033">Restart recovery</text>
 <text x="44" y="824" font-size="12" fill="#374151">drain or quarantine old process</text>
+</g>
+<g class="arch-node" data-node="dashboard">
 <rect x="30" y="977" width="300" height="78" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
 <text x="44" y="1005" font-size="16" font-weight="700" fill="#172033">Dashboard</text>
 <text x="44" y="1027" font-size="12" fill="#4b5563">• waiting · owner · next action</text>
 <text x="44" y="1046" font-size="12" fill="#4b5563">• parked and unresolved work</text>
+</g>
+<g class="arch-node" data-node="human">
 <rect x="30" y="1134" width="300" height="64" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
 <text x="44" y="1162" font-size="16" font-weight="700" fill="#172033">Rare human merge gate</text>
+</g>
+<g class="arch-node" data-node="budget">
 <rect x="860" y="474" width="280" height="64" rx="10" fill="#dcfce7" stroke="#13795b" stroke-width="2"/>
 <text x="874" y="502" font-size="16" font-weight="700" fill="#172033">Budget check + reservation</text>
+</g>
+<g class="arch-node" data-node="adapters">
 <rect x="860" y="624" width="280" height="64" rx="10" fill="#dcfce7" stroke="#13795b" stroke-width="2"/>
 <text x="874" y="652" font-size="16" font-weight="700" fill="#172033">Qualified harness adapters</text>
+</g>
+<g class="arch-node" data-node="pr">
 <rect x="860" y="849" width="280" height="64" rx="10" fill="#fef3c7" stroke="#a15c00" stroke-width="2"/>
 <text x="874" y="877" font-size="16" font-weight="700" fill="#172033">Open pull request</text>
+</g>
+<g class="arch-node" data-node="guard">
 <rect x="860" y="924" width="280" height="64" rx="10" fill="#dcfce7" stroke="#13795b" stroke-width="2"/>
 <text x="874" y="952" font-size="16" font-weight="700" fill="#172033">Inspected egress guard</text>
+</g>
+<g class="arch-node" data-node="creds">
 <rect x="860" y="1059" width="280" height="64" rx="10" fill="#dcfce7" stroke="#13795b" stroke-width="2"/>
 <text x="874" y="1087" font-size="16" font-weight="700" fill="#172033">Scoped credential broker</text>
+</g>
+<g class="arch-node" data-node="repair">
 <rect x="860" y="1314" width="280" height="64" rx="10" fill="#fef3c7" stroke="#a15c00" stroke-width="2"/>
 <text x="874" y="1342" font-size="16" font-weight="700" fill="#172033">One repair pass</text>
 <text x="874" y="1364" font-size="12" fill="#374151">same criteria, new candidate</text>
+</g>
+<g class="arch-node" data-node="park">
 <rect x="860" y="1434" width="280" height="64" rx="10" fill="#fef3c7" stroke="#a15c00" stroke-width="2"/>
 <text x="874" y="1462" font-size="16" font-weight="700" fill="#172033">Park</text>
 <text x="874" y="1484" font-size="12" fill="#374151">wait for a qualified model</text>
+</g>
+<g class="arch-node" data-node="sources">
 <rect x="1270" y="174" width="450" height="64" rx="10" fill="#eef1f5" stroke="#5d6875" stroke-width="2"/>
 <text x="1284" y="202" font-size="16" font-weight="700" fill="#172033">GitHub · Sentry · maintenance crons</text>
+</g>
+<g class="arch-node" data-node="models">
 <rect x="1270" y="324" width="450" height="64" rx="10" fill="#eef1f5" stroke="#5d6875" stroke-width="2"/>
 <text x="1284" y="352" font-size="16" font-weight="700" fill="#172033">clairic · clef (intake models)</text>
+</g>
+<g class="arch-node" data-node="discovery">
 <rect x="1270" y="474" width="450" height="64" rx="10" fill="#eef1f5" stroke="#5d6875" stroke-width="2"/>
 <text x="1284" y="502" font-size="16" font-weight="700" fill="#172033">free-models · model-state · codexbar</text>
+</g>
+<g class="arch-node" data-node="freeroutes">
 <rect x="1270" y="624" width="450" height="64" rx="10" fill="#eef1f5" stroke="#5d6875" stroke-width="2"/>
 <text x="1284" y="652" font-size="16" font-weight="700" fill="#172033">free routes (build targets)</text>
+</g>
+<g class="arch-node" data-node="reviewers">
 <rect x="1270" y="879" width="450" height="154" rx="10" fill="#eef1f5" stroke="#5d6875" stroke-width="2"/>
 <text x="1284" y="907" font-size="16" font-weight="700" fill="#172033">Review services</text>
 <text x="1284" y="929" font-size="12" fill="#4b5563">• open-code-review</text>
@@ -160,8 +215,11 @@
 <text x="1284" y="986" font-size="12" fill="#4b5563">• fable</text>
 <text x="1284" y="1005" font-size="12" fill="#4b5563">• astra</text>
 <text x="1284" y="1024" font-size="12" fill="#4b5563">• OhMyBug</text>
+</g>
+<g class="arch-node" data-node="github">
 <rect x="1270" y="1299" width="450" height="64" rx="10" fill="#eef1f5" stroke="#5d6875" stroke-width="2"/>
 <text x="1284" y="1327" font-size="16" font-weight="700" fill="#172033">GitHub merge host</text>
+</g>
 <text x="483" y="124" text-anchor="end" font-size="11" font-style="italic" fill="#9ca3af">simulated inputs</text>
 <rect x="495" y="106" width="220" height="28" rx="14" fill="#f3f4f6" stroke="#e5e7eb"/>
 <text x="605" y="124" text-anchor="middle" font-size="12.5" fill="#374151">GitHub · large feature + QA</text>

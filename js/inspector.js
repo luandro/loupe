@@ -84,6 +84,7 @@
     L.$$("[data-flow]", root).forEach(function (b) {
       b.addEventListener("click", function () { L.router.go({ view: id }); setTimeout(function () { L.player.play(b.dataset.flow); }, 400); });
     });
+    if (id === "00" && L.dashboard) L.dashboard.attach(root);
     appendExtensions({ kind: "chapter", id: id });
   }
 

@@ -23,6 +23,8 @@
     L.reader.init();
     L.player.init();
     L.search.init();
+    L.live.init();
+    L.dashboard.init();
     L.a11y.init();
     L.router.init();
 
@@ -66,6 +68,7 @@
   }
 
   function onRoute(r) {
+    if (!r.view) r = Object.assign({}, r, { view: L.data.config.payload.system.homeView || "00" });
     route = r;
     L.graph.render(r);
     if (L.ext) L.ext.emit("viewEnter", r.view);
