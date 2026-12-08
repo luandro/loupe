@@ -98,5 +98,88 @@
   "flow.06.plan": "06 · plan to lanes",
   "flow.06.plan.caption": "Plan a DAG, claim, lease, run lanes, integrate, verify the combined candidate.",
   "flow.10.review": "10 · verify and review",
-  "flow.10.review.caption": "Validate the input manifest, build in a sandbox, verify separately, review the exact candidate, then accept or repair."
+  "flow.10.review.caption": "Validate the input manifest, build in a sandbox, verify separately, review the exact candidate, then accept or repair.",
+  "flow.02.registry": "02 · registry",
+  "flow.02.registry.caption": [
+    "DISC",
+    "CAND",
+    "PROF",
+    "CONF",
+    "REVIEW",
+    "ENABLE",
+    "REG",
+    "ROUTE"
+  ],
+  "flow.03.observe": "03 · observations",
+  "flow.03.observe.caption": [
+    "CB",
+    "NORM",
+    "OBS",
+    "FRESH"
+  ],
+  "flow.04.quota": "04 · quota",
+  "flow.04.quota.caption": [
+    "ROUTE",
+    "BASE",
+    "RES",
+    "LAUNCH",
+    "DEBIT",
+    "OBS",
+    "INC",
+    "SETTLED",
+    "HEAD"
+  ],
+  "flow.07.route": "07 · routing",
+  "flow.07.route.caption": [
+    "TASK",
+    "GATES",
+    "MIN",
+    "ELIG",
+    "HIGH",
+    "PIN",
+    "SCORE",
+    "DECISION",
+    "RESERVE",
+    "RUN"
+  ],
+  "flow.08.adapter": "08 · adapter run",
+  "flow.08.adapter.caption": [
+    "PROFILE",
+    "BUILD",
+    "PERMIT",
+    "SANDBOX",
+    "RUN",
+    "PARSE",
+    "ATTEST",
+    "OUTCOME",
+    "EVIDENCE"
+  ],
+  "flow.09.egress": "09 · egress",
+  "flow.09.egress.caption": [
+    "WORKER",
+    "SOCKET",
+    "GUARD",
+    "POLICY",
+    "TLS"
+  ],
+  "flow.12.project": "12 · projections",
+  "flow.12.project.caption": [
+    "DB",
+    "PROJ",
+    "SNAP",
+    "UI",
+    "AUTH"
+  ],
+  "flow.13.migrate": "13 · migration",
+  "flow.13.migrate.caption": [
+    "INV",
+    "EXTRACT",
+    "TEST",
+    "SHADOW",
+    "GATE",
+    "TRANSFER",
+    "ACTIVE",
+    "VERIFY",
+    "RETIRE"
+  ]
 }

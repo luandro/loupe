@@ -98,5 +98,46 @@
   "flow.06.plan": "06 · do plano às faixas",
   "flow.06.plan.caption": "Planeja um DAG, reivindica, arrenda, roda faixas, integra, verifica o candidato combinado.",
   "flow.10.review": "10 · verificar e revisar",
-  "flow.10.review.caption": "Valida o manifesto de entrada, constrói em sandbox, verifica separadamente, revisa o candidato exato e então aceita ou repara."
+  "flow.10.review.caption": "Valida o manifesto de entrada, constrói em sandbox, verifica separadamente, revisa o candidato exato e então aceita ou repara.",
+  "flow.02.registry": "02 · registro",
+  "flow.02.registry.caption": [
+    "REVIEW",
+    "ENABLE"
+  ],
+  "flow.03.observe": "03 · observações",
+  "flow.03.observe.caption": [
+    "OBS",
+    "FRESH"
+  ],
+  "flow.04.quota": "04 · cota",
+  "flow.04.quota.caption": [
+    "RES",
+    "INC",
+    "HEAD"
+  ],
+  "flow.07.route": "07 · roteamento",
+  "flow.07.route.caption": [
+    "PIN",
+    "DECISION"
+  ],
+  "flow.08.adapter": "08 · execução do adaptador",
+  "flow.08.adapter.caption": [
+    "PERMIT",
+    "OUTCOME"
+  ],
+  "flow.09.egress": "09 · egresso",
+  "flow.09.egress.caption": [
+    "GUARD",
+    "POLICY"
+  ],
+  "flow.12.project": "12 · projeções",
+  "flow.12.project.caption": [
+    "PROJ",
+    "UI"
+  ],
+  "flow.13.migrate": "13 · migração",
+  "flow.13.migrate.caption": [
+    "GATE",
+    "ACTIVE"
+  ]
 }

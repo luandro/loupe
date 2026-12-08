@@ -1374,6 +1374,794 @@
           "text": "flow.10.review.caption"
         }
       ]
+    },
+    {
+      "id": "02-registry",
+      "view": "02",
+      "title": "flow.02.registry",
+      "autoplay": true,
+      "loop": true,
+      "tokens": 1,
+      "steps": [
+        {
+          "at": "DISC",
+          "dwell": 0.5
+        },
+        {
+          "edge": [
+            "DISC",
+            "CAND"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "CAND",
+          "dwell": 0.5
+        },
+        {
+          "edge": [
+            "CAND",
+            "PROF"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "PROF",
+          "dwell": 0.5
+        },
+        {
+          "edge": [
+            "PROF",
+            "CONF"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "CONF",
+          "dwell": 0.5
+        },
+        {
+          "edge": [
+            "CONF",
+            "REVIEW"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "REVIEW",
+          "dwell": 0.5
+        },
+        {
+          "edge": [
+            "REVIEW",
+            "ENABLE"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "ENABLE",
+          "dwell": 0.5
+        },
+        {
+          "edge": [
+            "ENABLE",
+            "REG"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "REG",
+          "dwell": 0.5
+        },
+        {
+          "edge": [
+            "REG",
+            "ROUTE"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "ROUTE",
+          "dwell": 0.8
+        }
+      ],
+      "focus": [
+        {
+          "node": "REVIEW"
+        },
+        {
+          "node": "ENABLE"
+        }
+      ],
+      "captions": [
+        {
+          "at": 0,
+          "text": "flow.02.registry.caption"
+        }
+      ]
+    },
+    {
+      "id": "03-observations",
+      "view": "03",
+      "title": "flow.03.observe",
+      "autoplay": true,
+      "loop": true,
+      "tokens": 1,
+      "steps": [
+        {
+          "at": "CB",
+          "dwell": 0.5
+        },
+        {
+          "edge": [
+            "CB",
+            "NORM"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "NORM",
+          "dwell": 0.5
+        },
+        {
+          "edge": [
+            "NORM",
+            "OBS"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "OBS",
+          "dwell": 0.5
+        },
+        {
+          "edge": [
+            "OBS",
+            "FRESH"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "FRESH",
+          "dwell": 0.8
+        }
+      ],
+      "focus": [
+        {
+          "node": "OBS"
+        },
+        {
+          "node": "FRESH"
+        }
+      ],
+      "captions": [
+        {
+          "at": 0,
+          "text": "flow.03.observe.caption"
+        }
+      ]
+    },
+    {
+      "id": "04-quota",
+      "view": "04",
+      "title": "flow.04.quota",
+      "autoplay": true,
+      "loop": true,
+      "tokens": 1,
+      "steps": [
+        {
+          "at": "ROUTE",
+          "dwell": 0.5
+        },
+        {
+          "edge": [
+            "ROUTE",
+            "BASE"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "BASE",
+          "dwell": 0.5
+        },
+        {
+          "edge": [
+            "BASE",
+            "RES"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "RES",
+          "dwell": 0.5
+        },
+        {
+          "edge": [
+            "RES",
+            "LAUNCH"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "LAUNCH",
+          "dwell": 0.5
+        },
+        {
+          "edge": [
+            "LAUNCH",
+            "DEBIT"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "DEBIT",
+          "dwell": 0.5
+        },
+        {
+          "edge": [
+            "DEBIT",
+            "OBS"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "OBS",
+          "dwell": 0.5
+        },
+        {
+          "edge": [
+            "OBS",
+            "INC"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "INC",
+          "dwell": 0.5
+        },
+        {
+          "edge": [
+            "INC",
+            "SETTLED"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "SETTLED",
+          "dwell": 0.5
+        },
+        {
+          "edge": [
+            "SETTLED",
+            "HEAD"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "HEAD",
+          "dwell": 0.8
+        }
+      ],
+      "focus": [
+        {
+          "node": "RES"
+        },
+        {
+          "node": "INC"
+        },
+        {
+          "node": "HEAD"
+        }
+      ],
+      "captions": [
+        {
+          "at": 0,
+          "text": "flow.04.quota.caption"
+        }
+      ]
+    },
+    {
+      "id": "07-routing",
+      "view": "07",
+      "title": "flow.07.route",
+      "autoplay": true,
+      "loop": true,
+      "tokens": 1,
+      "steps": [
+        {
+          "at": "TASK",
+          "dwell": 0.5
+        },
+        {
+          "edge": [
+            "TASK",
+            "GATES"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "GATES",
+          "dwell": 0.5
+        },
+        {
+          "edge": [
+            "GATES",
+            "MIN"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "MIN",
+          "dwell": 0.5
+        },
+        {
+          "edge": [
+            "MIN",
+            "ELIG"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "ELIG",
+          "dwell": 0.5
+        },
+        {
+          "edge": [
+            "ELIG",
+            "HIGH"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "HIGH",
+          "dwell": 0.5
+        },
+        {
+          "edge": [
+            "HIGH",
+            "PIN"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "PIN",
+          "dwell": 0.5
+        },
+        {
+          "edge": [
+            "PIN",
+            "SCORE"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "SCORE",
+          "dwell": 0.5
+        },
+        {
+          "edge": [
+            "SCORE",
+            "DECISION"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "DECISION",
+          "dwell": 0.5
+        },
+        {
+          "edge": [
+            "DECISION",
+            "RESERVE"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "RESERVE",
+          "dwell": 0.5
+        },
+        {
+          "edge": [
+            "RESERVE",
+            "RUN"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "RUN",
+          "dwell": 0.8
+        }
+      ],
+      "focus": [
+        {
+          "node": "PIN"
+        },
+        {
+          "node": "DECISION"
+        }
+      ],
+      "captions": [
+        {
+          "at": 0,
+          "text": "flow.07.route.caption"
+        }
+      ]
+    },
+    {
+      "id": "08-adapter-run",
+      "view": "08",
+      "title": "flow.08.adapter",
+      "autoplay": true,
+      "loop": true,
+      "tokens": 1,
+      "steps": [
+        {
+          "at": "PROFILE",
+          "dwell": 0.5
+        },
+        {
+          "edge": [
+            "PROFILE",
+            "BUILD"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "BUILD",
+          "dwell": 0.5
+        },
+        {
+          "edge": [
+            "BUILD",
+            "PERMIT"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "PERMIT",
+          "dwell": 0.5
+        },
+        {
+          "edge": [
+            "PERMIT",
+            "SANDBOX"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "SANDBOX",
+          "dwell": 0.5
+        },
+        {
+          "edge": [
+            "SANDBOX",
+            "RUN"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "RUN",
+          "dwell": 0.5
+        },
+        {
+          "edge": [
+            "RUN",
+            "PARSE"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "PARSE",
+          "dwell": 0.5
+        },
+        {
+          "edge": [
+            "PARSE",
+            "ATTEST"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "ATTEST",
+          "dwell": 0.5
+        },
+        {
+          "edge": [
+            "ATTEST",
+            "OUTCOME"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "OUTCOME",
+          "dwell": 0.5
+        },
+        {
+          "edge": [
+            "OUTCOME",
+            "EVIDENCE"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "EVIDENCE",
+          "dwell": 0.8
+        }
+      ],
+      "focus": [
+        {
+          "node": "PERMIT"
+        },
+        {
+          "node": "OUTCOME"
+        }
+      ],
+      "captions": [
+        {
+          "at": 0,
+          "text": "flow.08.adapter.caption"
+        }
+      ]
+    },
+    {
+      "id": "09-egress",
+      "view": "09",
+      "title": "flow.09.egress",
+      "autoplay": true,
+      "loop": true,
+      "tokens": 1,
+      "steps": [
+        {
+          "at": "WORKER",
+          "dwell": 0.5
+        },
+        {
+          "edge": [
+            "WORKER",
+            "SOCKET"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "SOCKET",
+          "dwell": 0.5
+        },
+        {
+          "edge": [
+            "SOCKET",
+            "GUARD"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "GUARD",
+          "dwell": 0.5
+        },
+        {
+          "edge": [
+            "GUARD",
+            "POLICY"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "POLICY",
+          "dwell": 0.5
+        },
+        {
+          "edge": [
+            "POLICY",
+            "TLS"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "TLS",
+          "dwell": 0.8
+        }
+      ],
+      "focus": [
+        {
+          "node": "GUARD"
+        },
+        {
+          "node": "POLICY"
+        }
+      ],
+      "captions": [
+        {
+          "at": 0,
+          "text": "flow.09.egress.caption"
+        }
+      ]
+    },
+    {
+      "id": "12-projections",
+      "view": "12",
+      "title": "flow.12.project",
+      "autoplay": true,
+      "loop": true,
+      "tokens": 1,
+      "steps": [
+        {
+          "at": "DB",
+          "dwell": 0.5
+        },
+        {
+          "edge": [
+            "DB",
+            "PROJ"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "PROJ",
+          "dwell": 0.5
+        },
+        {
+          "edge": [
+            "PROJ",
+            "SNAP"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "SNAP",
+          "dwell": 0.5
+        },
+        {
+          "edge": [
+            "SNAP",
+            "UI"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "UI",
+          "dwell": 0.5
+        },
+        {
+          "edge": [
+            "UI",
+            "AUTH"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "AUTH",
+          "dwell": 0.8
+        }
+      ],
+      "focus": [
+        {
+          "node": "PROJ"
+        },
+        {
+          "node": "UI"
+        }
+      ],
+      "captions": [
+        {
+          "at": 0,
+          "text": "flow.12.project.caption"
+        }
+      ]
+    },
+    {
+      "id": "13-migration",
+      "view": "13",
+      "title": "flow.13.migrate",
+      "autoplay": true,
+      "loop": true,
+      "tokens": 1,
+      "steps": [
+        {
+          "at": "INV",
+          "dwell": 0.5
+        },
+        {
+          "edge": [
+            "INV",
+            "EXTRACT"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "EXTRACT",
+          "dwell": 0.5
+        },
+        {
+          "edge": [
+            "EXTRACT",
+            "TEST"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "TEST",
+          "dwell": 0.5
+        },
+        {
+          "edge": [
+            "TEST",
+            "SHADOW"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "SHADOW",
+          "dwell": 0.5
+        },
+        {
+          "edge": [
+            "SHADOW",
+            "GATE"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "GATE",
+          "dwell": 0.5
+        },
+        {
+          "edge": [
+            "GATE",
+            "TRANSFER"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "TRANSFER",
+          "dwell": 0.5
+        },
+        {
+          "edge": [
+            "TRANSFER",
+            "ACTIVE"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "ACTIVE",
+          "dwell": 0.5
+        },
+        {
+          "edge": [
+            "ACTIVE",
+            "VERIFY"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "VERIFY",
+          "dwell": 0.5
+        },
+        {
+          "edge": [
+            "VERIFY",
+            "RETIRE"
+          ],
+          "travel": 0.5
+        },
+        {
+          "at": "RETIRE",
+          "dwell": 0.8
+        }
+      ],
+      "focus": [
+        {
+          "node": "GATE"
+        },
+        {
+          "node": "ACTIVE"
+        }
+      ],
+      "captions": [
+        {
+          "at": 0,
+          "text": "flow.13.migrate.caption"
+        }
+      ]
     }
   ],
   "extensions": [
