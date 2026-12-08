@@ -1,0 +1,938 @@
+{
+  "schemaVersion": 1,
+  "system": {
+    "id": "software-factory",
+    "title": "system.title",
+    "lede": "system.lede",
+    "homeView": "00"
+  },
+  "locales": {
+    "default": "en",
+    "available": [
+      "en",
+      "pt-BR"
+    ],
+    "fallback": "en",
+    "files": {
+      "en": "i18n/en.json",
+      "pt-BR": "i18n/pt-BR.json"
+    }
+  },
+  "zones": {
+    "operator": {
+      "label": "zone.operator",
+      "color": "#dbeafe",
+      "stroke": "#2563eb"
+    },
+    "control": {
+      "label": "zone.control",
+      "color": "#fef3c7",
+      "stroke": "#a15c00"
+    },
+    "untrusted": {
+      "label": "zone.untrusted",
+      "color": "#ffe4e6",
+      "stroke": "#be3455"
+    },
+    "broker": {
+      "label": "zone.broker",
+      "color": "#dcfce7",
+      "stroke": "#13795b"
+    },
+    "external": {
+      "label": "zone.external",
+      "color": "#eef1f5",
+      "stroke": "#5d6875"
+    }
+  },
+  "chapters": [
+    {
+      "id": "00",
+      "slug": "architecture",
+      "path": "specs/00-architecture.html",
+      "zone": "control",
+      "tags": [
+        "system",
+        "topology"
+      ],
+      "readingPath": "owner",
+      "order": 0
+    },
+    {
+      "id": "01",
+      "slug": "contracts-state",
+      "path": "specs/01-contracts-state.html",
+      "diagram": "specs/diagrams/01-contracts-state.mmd",
+      "zone": "control",
+      "tags": [
+        "foundation",
+        "state",
+        "sqlite"
+      ],
+      "readingPath": "foundation",
+      "order": 1
+    },
+    {
+      "id": "02",
+      "slug": "registry-discovery",
+      "path": "specs/02-registry-discovery.html",
+      "diagram": "specs/diagrams/02-registry-discovery.mmd",
+      "zone": "external",
+      "tags": [
+        "foundation",
+        "models",
+        "registry"
+      ],
+      "readingPath": "foundation",
+      "order": 2
+    },
+    {
+      "id": "03",
+      "slug": "observations",
+      "path": "specs/03-observations.html",
+      "diagram": "specs/diagrams/03-observations.mmd",
+      "zone": "external",
+      "tags": [
+        "foundation",
+        "quota",
+        "provenance"
+      ],
+      "readingPath": "foundation",
+      "order": 3
+    },
+    {
+      "id": "04",
+      "slug": "quota",
+      "path": "specs/04-quota.html",
+      "diagram": "specs/diagrams/04-quota.mmd",
+      "zone": "control",
+      "tags": [
+        "foundation",
+        "budget"
+      ],
+      "readingPath": "foundation",
+      "order": 4
+    },
+    {
+      "id": "05",
+      "slug": "intake-egm",
+      "path": "specs/05-intake-egm.html",
+      "diagram": "specs/diagrams/05-intake-egm.mmd",
+      "zone": "control",
+      "tags": [
+        "owner",
+        "intake",
+        "egm"
+      ],
+      "readingPath": "owner",
+      "order": 5
+    },
+    {
+      "id": "06",
+      "slug": "planning-scheduling",
+      "path": "specs/06-planning-scheduling.html",
+      "diagram": "specs/diagrams/06-planning-scheduling.mmd",
+      "zone": "control",
+      "tags": [
+        "reference",
+        "scheduler"
+      ],
+      "readingPath": "reference",
+      "order": 6
+    },
+    {
+      "id": "07",
+      "slug": "roles-routing",
+      "path": "specs/07-roles-routing.html",
+      "diagram": "specs/diagrams/07-roles-routing.mmd",
+      "zone": "control",
+      "tags": [
+        "owner",
+        "routing",
+        "models"
+      ],
+      "readingPath": "owner",
+      "order": 7
+    },
+    {
+      "id": "08",
+      "slug": "adapters",
+      "path": "specs/08-adapters.html",
+      "diagram": "specs/diagrams/08-adapters.mmd",
+      "zone": "broker",
+      "tags": [
+        "foundation",
+        "harness"
+      ],
+      "readingPath": "foundation",
+      "order": 8
+    },
+    {
+      "id": "09",
+      "slug": "sandbox-egress",
+      "path": "specs/09-sandbox-egress.html",
+      "diagram": "specs/diagrams/09-sandbox-egress.mmd",
+      "zone": "broker",
+      "tags": [
+        "foundation",
+        "security",
+        "egress"
+      ],
+      "readingPath": "foundation",
+      "order": 9
+    },
+    {
+      "id": "10",
+      "slug": "execution-evidence",
+      "path": "specs/10-execution-evidence.html",
+      "diagram": "specs/diagrams/10-execution-evidence.mmd",
+      "zone": "untrusted",
+      "tags": [
+        "owner",
+        "evidence",
+        "review"
+      ],
+      "readingPath": "owner",
+      "order": 10
+    },
+    {
+      "id": "11",
+      "slug": "effects",
+      "path": "specs/11-effects.html",
+      "diagram": "specs/diagrams/11-effects.mmd",
+      "zone": "control",
+      "tags": [
+        "owner",
+        "merge",
+        "deploy"
+      ],
+      "readingPath": "owner",
+      "order": 11
+    },
+    {
+      "id": "12",
+      "slug": "interface-operations",
+      "path": "specs/12-interface-operations.html",
+      "diagram": "specs/diagrams/12-interface-operations.mmd",
+      "zone": "operator",
+      "tags": [
+        "foundation",
+        "ui",
+        "ops"
+      ],
+      "readingPath": "foundation",
+      "order": 12
+    },
+    {
+      "id": "13",
+      "slug": "migration-assurance",
+      "path": "specs/13-migration-assurance.html",
+      "diagram": "specs/diagrams/13-migration-assurance.mmd",
+      "zone": "operator",
+      "tags": [
+        "reference",
+        "migration"
+      ],
+      "readingPath": "reference",
+      "order": 13
+    }
+  ],
+  "graph": {
+    "innerScale": 0.42,
+    "layout": {
+      "seed": 7,
+      "iterations": 320,
+      "chapterGap": 90,
+      "zoneGap": 120
+    },
+    "lod": {
+      "nodeLabelsAt": 0.5,
+      "leafLabelsAt": 0.7,
+      "edgeLabelsAt": 1.7
+    },
+    "views": [
+      {
+        "id": "00",
+        "kind": "system",
+        "source": "architecture/model.json",
+        "nodes": [
+          {
+            "id": "intake",
+            "href": "chapter:05"
+          },
+          {
+            "id": "spec",
+            "href": "chapter:05"
+          },
+          {
+            "id": "route",
+            "href": "chapter:07"
+          },
+          {
+            "id": "build",
+            "href": "chapter:08"
+          },
+          {
+            "id": "verify",
+            "href": "chapter:10"
+          },
+          {
+            "id": "review",
+            "href": "chapter:10"
+          },
+          {
+            "id": "merge",
+            "href": "chapter:11"
+          },
+          {
+            "id": "effect",
+            "href": "chapter:11"
+          },
+          {
+            "id": "reflection",
+            "href": "chapter:06"
+          },
+          {
+            "id": "observe",
+            "href": "chapter:03"
+          },
+          {
+            "id": "people",
+            "href": "chapter:12"
+          },
+          {
+            "id": "setup",
+            "href": "chapter:02"
+          },
+          {
+            "id": "data",
+            "href": "chapter:01"
+          },
+          {
+            "id": "recovery",
+            "href": "chapter:01"
+          },
+          {
+            "id": "dashboard",
+            "href": "chapter:12"
+          },
+          {
+            "id": "human",
+            "href": "chapter:12"
+          },
+          {
+            "id": "budget",
+            "href": "chapter:04"
+          },
+          {
+            "id": "adapters",
+            "href": "chapter:08"
+          },
+          {
+            "id": "pr",
+            "href": "chapter:11"
+          },
+          {
+            "id": "guard",
+            "href": "chapter:09"
+          },
+          {
+            "id": "creds",
+            "href": "chapter:09"
+          },
+          {
+            "id": "repair",
+            "href": "chapter:06"
+          },
+          {
+            "id": "park",
+            "href": "chapter:06"
+          },
+          {
+            "id": "sources",
+            "href": "chapter:05"
+          },
+          {
+            "id": "models",
+            "href": "chapter:02"
+          },
+          {
+            "id": "discovery",
+            "href": "chapter:02"
+          },
+          {
+            "id": "freeroutes",
+            "href": "chapter:07"
+          },
+          {
+            "id": "reviewers",
+            "href": "chapter:07"
+          },
+          {
+            "id": "github",
+            "href": "chapter:11"
+          }
+        ]
+      },
+      {
+        "id": "01",
+        "kind": "chapter",
+        "source": "specs/diagrams/01-contracts-state.mmd",
+        "nodes": [
+          {
+            "id": "TX",
+            "href": "chapter:01"
+          },
+          {
+            "id": "OUT",
+            "href": "chapter:01"
+          },
+          {
+            "id": "REC",
+            "href": "chapter:01"
+          },
+          {
+            "id": "SSE",
+            "href": "chapter:12"
+          }
+        ]
+      }
+    ]
+  },
+  "speedControl": {
+    "min": 0.25,
+    "max": 2,
+    "step": 0.25,
+    "default": 0.5,
+    "persist": "localStorage",
+    "storageKey": "loupe.speed",
+    "urlParam": "speed",
+    "reducedMotion": "step",
+    "affects": [
+      "flows",
+      "camera",
+      "pulses"
+    ]
+  },
+  "animations": [
+    {
+      "id": "00-github-feature",
+      "view": "00",
+      "title": "flow.00.github",
+      "autoplay": true,
+      "loop": true,
+      "tokens": 1,
+      "steps": [
+        {
+          "at": "sources",
+          "dwell": 0.6
+        },
+        {
+          "edge": [
+            "sources",
+            "intake"
+          ],
+          "travel": 0.8
+        },
+        {
+          "at": "intake",
+          "dwell": 0.6
+        },
+        {
+          "edge": [
+            "intake",
+            "spec"
+          ],
+          "travel": 0.4
+        },
+        {
+          "at": "spec",
+          "dwell": 0.6
+        },
+        {
+          "edge": [
+            "spec",
+            "route"
+          ],
+          "travel": 0.4
+        },
+        {
+          "at": "route",
+          "dwell": 0.6
+        },
+        {
+          "edge": [
+            "route",
+            "build"
+          ],
+          "travel": 0.4
+        },
+        {
+          "at": "build",
+          "dwell": 0.6
+        },
+        {
+          "edge": [
+            "build",
+            "verify"
+          ],
+          "travel": 0.4
+        },
+        {
+          "at": "verify",
+          "dwell": 0.6
+        },
+        {
+          "edge": [
+            "verify",
+            "pr"
+          ],
+          "travel": 0.4
+        },
+        {
+          "edge": [
+            "pr",
+            "review"
+          ],
+          "travel": 0.4
+        },
+        {
+          "at": "review",
+          "dwell": 0.9
+        },
+        {
+          "edge": [
+            "review",
+            "merge"
+          ],
+          "travel": 0.4
+        },
+        {
+          "at": "merge",
+          "dwell": 0.9
+        },
+        {
+          "edge": [
+            "merge",
+            "effect"
+          ],
+          "travel": 0.4
+        },
+        {
+          "at": "effect",
+          "dwell": 0.6
+        },
+        {
+          "edge": [
+            "effect",
+            "reflection"
+          ],
+          "travel": 0.4
+        },
+        {
+          "at": "reflection",
+          "dwell": 0.6
+        },
+        {
+          "edge": [
+            "reflection",
+            "observe"
+          ],
+          "travel": 0.4
+        },
+        {
+          "at": "observe",
+          "dwell": 0.8
+        }
+      ],
+      "focus": [
+        {
+          "node": "review"
+        },
+        {
+          "node": "merge"
+        }
+      ],
+      "captions": [
+        {
+          "at": 0,
+          "text": "flow.00.github.caption"
+        }
+      ]
+    },
+    {
+      "id": "00-sentry-fix",
+      "view": "00",
+      "title": "flow.00.sentry",
+      "autoplay": true,
+      "loop": true,
+      "tokens": 1,
+      "steps": [
+        {
+          "at": "sources",
+          "dwell": 0.6
+        },
+        {
+          "edge": [
+            "sources",
+            "intake"
+          ],
+          "travel": 0.8
+        },
+        {
+          "at": "intake",
+          "dwell": 0.6
+        },
+        {
+          "edge": [
+            "intake",
+            "spec"
+          ],
+          "travel": 0.4
+        },
+        {
+          "at": "spec",
+          "dwell": 0.6
+        },
+        {
+          "edge": [
+            "spec",
+            "route"
+          ],
+          "travel": 0.4
+        },
+        {
+          "at": "route",
+          "dwell": 0.6
+        },
+        {
+          "edge": [
+            "route",
+            "build"
+          ],
+          "travel": 0.4
+        },
+        {
+          "at": "build",
+          "dwell": 0.6
+        },
+        {
+          "edge": [
+            "build",
+            "verify"
+          ],
+          "travel": 0.4
+        },
+        {
+          "at": "verify",
+          "dwell": 0.9
+        },
+        {
+          "edge": [
+            "verify",
+            "pr"
+          ],
+          "travel": 0.4
+        },
+        {
+          "edge": [
+            "pr",
+            "review"
+          ],
+          "travel": 0.4
+        },
+        {
+          "at": "review",
+          "dwell": 0.9
+        },
+        {
+          "edge": [
+            "review",
+            "merge"
+          ],
+          "travel": 0.4
+        },
+        {
+          "at": "merge",
+          "dwell": 0.8
+        },
+        {
+          "edge": [
+            "merge",
+            "effect"
+          ],
+          "travel": 0.4
+        },
+        {
+          "at": "effect",
+          "dwell": 0.6
+        },
+        {
+          "edge": [
+            "effect",
+            "reflection"
+          ],
+          "travel": 0.4
+        },
+        {
+          "at": "reflection",
+          "dwell": 0.5
+        },
+        {
+          "edge": [
+            "reflection",
+            "observe"
+          ],
+          "travel": 0.4
+        },
+        {
+          "at": "observe",
+          "dwell": 0.6
+        }
+      ],
+      "focus": [
+        {
+          "node": "verify"
+        },
+        {
+          "node": "review"
+        }
+      ],
+      "captions": [
+        {
+          "at": 0,
+          "text": "flow.00.sentry.caption"
+        }
+      ]
+    },
+    {
+      "id": "00-maintenance-eval",
+      "view": "00",
+      "title": "flow.00.maintenance",
+      "autoplay": true,
+      "loop": true,
+      "tokens": 1,
+      "steps": [
+        {
+          "at": "sources",
+          "dwell": 0.6
+        },
+        {
+          "edge": [
+            "sources",
+            "intake"
+          ],
+          "travel": 0.8
+        },
+        {
+          "at": "intake",
+          "dwell": 0.6
+        },
+        {
+          "edge": [
+            "intake",
+            "spec"
+          ],
+          "travel": 0.4
+        },
+        {
+          "at": "spec",
+          "dwell": 0.6
+        },
+        {
+          "edge": [
+            "spec",
+            "route"
+          ],
+          "travel": 0.4
+        },
+        {
+          "at": "route",
+          "dwell": 0.6
+        },
+        {
+          "edge": [
+            "route",
+            "build"
+          ],
+          "travel": 0.4
+        },
+        {
+          "at": "build",
+          "dwell": 0.9
+        },
+        {
+          "edge": [
+            "build",
+            "verify"
+          ],
+          "travel": 0.4
+        },
+        {
+          "at": "verify",
+          "dwell": 0.7
+        },
+        {
+          "edge": [
+            "verify",
+            "pr"
+          ],
+          "travel": 0.4
+        },
+        {
+          "edge": [
+            "pr",
+            "review"
+          ],
+          "travel": 0.4
+        },
+        {
+          "at": "review",
+          "dwell": 0.7
+        },
+        {
+          "edge": [
+            "review",
+            "merge"
+          ],
+          "travel": 0.4
+        },
+        {
+          "at": "merge",
+          "dwell": 0.7
+        },
+        {
+          "edge": [
+            "merge",
+            "effect"
+          ],
+          "travel": 0.4
+        },
+        {
+          "at": "effect",
+          "dwell": 0.5
+        },
+        {
+          "edge": [
+            "effect",
+            "reflection"
+          ],
+          "travel": 0.4
+        },
+        {
+          "at": "reflection",
+          "dwell": 0.5
+        },
+        {
+          "edge": [
+            "reflection",
+            "observe"
+          ],
+          "travel": 0.4
+        },
+        {
+          "at": "observe",
+          "dwell": 1.0
+        }
+      ],
+      "focus": [
+        {
+          "node": "observe"
+        }
+      ],
+      "captions": [
+        {
+          "at": 0,
+          "text": "flow.00.maintenance.caption"
+        }
+      ]
+    },
+    {
+      "id": "01-intent-commit",
+      "view": "01",
+      "title": "flow.01.intent",
+      "autoplay": true,
+      "loop": true,
+      "tokens": 1,
+      "steps": [
+        {
+          "at": "CMD",
+          "dwell": 0.5
+        },
+        {
+          "edge": [
+            "CMD",
+            "TX"
+          ],
+          "travel": 0.6
+        },
+        {
+          "at": "TX",
+          "dwell": 0.8
+        },
+        {
+          "edge": [
+            "TX",
+            "OUT"
+          ],
+          "travel": 0.6
+        },
+        {
+          "at": "OUT",
+          "dwell": 0.6
+        },
+        {
+          "edge": [
+            "OUT",
+            "EVENTS"
+          ],
+          "travel": 0.6
+        },
+        {
+          "at": "EVENTS",
+          "dwell": 0.6
+        },
+        {
+          "edge": [
+            "EVENTS",
+            "SSE"
+          ],
+          "travel": 0.6
+        },
+        {
+          "at": "SSE",
+          "dwell": 0.8
+        }
+      ],
+      "focus": [
+        {
+          "node": "TX"
+        },
+        {
+          "node": "OUT"
+        }
+      ],
+      "captions": [
+        {
+          "at": 0,
+          "text": "flow.01.intent.caption"
+        }
+      ]
+    }
+  ],
+  "extensions": [
+    {
+      "id": "sf.glossary-overlay",
+      "path": "extensions/glossary-overlay",
+      "enabled": true,
+      "trust": "data"
+    },
+    {
+      "id": "sf.session-marks",
+      "path": "extensions/session-marks",
+      "enabled": true,
+      "trust": "script",
+      "sha256": "8a881c18fda94d9af793d169a032265a266b10e1fd2d1b2b4d995866aedb40e1"
+    }
+  ]
+}

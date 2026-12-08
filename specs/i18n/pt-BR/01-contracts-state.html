@@ -1,0 +1,10 @@
+<section id="scope" data-source-hash="524ed69c3f8278df"><h2>1. Escopo</h2>
+        <p>Este módulo define a linguagem durável da fábrica. Ele é dono de esquemas, IDs, transações, transições de estado, eventos de outbox, snapshots, migrações e política de compatibilidade. Ele não decide rotas de modelo, leases ou comportamento de provedores.</p>
+        <div class="grid-2"><div class="card"><h3>Entradas</h3><ul><li>Comandos validados da CLI, do daemon, dos adaptadores e da reconciliação.</li><li>Configuração versionada e gerações de registro.</li><li>Recibos autoritativos de sistemas externos.</li><li>Evidência imutável e referências de observação.</li></ul></div><div class="card"><h3>Saídas</h3><ul><li>Estado de domínio confirmado e época atual de fence/dono.</li><li>Intenções duráveis de despacho/efeito.</li><li>Eventos de outbox ordenados e snapshots.</li><li>Registros de auditoria, relatórios de migração e diagnósticos estáveis.</li></ul></div></div>
+      </section>
+<section id="open" data-source-hash="4e825583fcc41208"><h2>13. Questões em aberto</h2><ul>
+        <li>Quais passos exigem replay determinístico em vez de reinício a partir de um checkpoint verificado?</li>
+        <li>Quais períodos de retenção são aceitáveis para prompts brutos, payloads de provedores, diffs e decisões humanas?</li>
+        <li>Quais tipos de efeito são coalescíveis, e quais exigem ordenação estrita por repositório?</li>
+        <li>Onde a evidência de auditoria assinada deve ser ancorada fora da zona de confiança do host?</li>
+      </ul></section>

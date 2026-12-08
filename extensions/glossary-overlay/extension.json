@@ -1,0 +1,12 @@
+{
+  "id": "sf.glossary-overlay",
+  "version": "1.0.0",
+  "engines": { "loupe": "^1.0.0" },
+  "displayName": "ext.sf.glossary-overlay.name",
+  "contributes": {
+    "translations": { "en": "i18n/en.json", "pt-BR": "i18n/pt-BR.json" },
+    "inspectorSections": [
+      { "id": "glossary", "title": "ext.sf.glossary-overlay.section", "when": "node" }
+    ]
+  }
+}

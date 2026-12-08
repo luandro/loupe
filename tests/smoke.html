@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <base href="../">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loupe · Software Factory</title>
+  <link rel="stylesheet" href="css/loupe.css">
+</head>
+<body>
+<pre id="smoke" style="position:fixed;left:0;bottom:0;z-index:99;background:#fff;color:#000;font:11px monospace;max-height:40vh;overflow:auto;margin:0;padding:4px"></pre>
+  <header id="topbar">
+    <a id="brand" href="#/">◉ Loupe</a>
+    <nav id="breadcrumb" aria-label="Breadcrumb"></nav>
+    <div id="searchwrap">
+      <input id="search" type="search" autocomplete="off" aria-label="Search">
+      <div id="searchresults" hidden></div>
+    </div>
+    <div id="controls">
+      <button id="lang" class="ctl" title="Language">EN</button>
+      <label id="speedwrap" class="ctl" title="Animation speed">
+        <span data-i18n="ui.speed">Speed</span>
+        <input id="speed" type="range" min="0.25" max="2" step="0.25" value="0.5">
+        <output id="speedval">0.5×</output>
+      </label>
+      <button id="fit" class="ctl" data-i18n="ui.fit">Fit</button>
+      <button id="outlineBtn" class="ctl" aria-expanded="false">Outline</button>
+    </div>
+  </header>
+  <main id="shell">
+    <section id="graphpane">
+      <svg id="graph" role="application" aria-label="Architecture graph"></svg>
+      <div id="legend" aria-label="Legend"></div>
+      <div id="flowbar" hidden>
+        <div id="flowlist"></div>
+        <button id="flowplay" class="ctl">▶</button>
+        <button id="flowstep" class="ctl">⏭</button>
+        <input id="flowscrub" type="range" min="0" max="1000" value="0">
+        <span id="flowtime">0.0s</span>
+        <span id="flowcaption"></span>
+      </div>
+      <div id="minimap"><svg id="minimapsvg" width="160" height="120"></svg></div>
+    </section>
+    <aside id="inspector" aria-label="Inspector"></aside>
+    <section id="readerpane" hidden aria-label="Reader">
+      <div id="readertoolbar">
+        <button id="readerclose" class="ctl">✕</button>
+        <span id="readertitle"></span>
+      </div>
+      <sf-reader id="reader"></sf-reader>
+    </section>
+  </main>
+  <footer id="statusbar">
+    <span id="statusleft">Ready</span>
+    <span id="statusright"></span>
+  </footer>
+  <nav id="outline" role="tree" aria-label="Architecture outline"></nav>
+  <div id="keys" hidden></div>
+  <div id="toast" hidden></div>
+
+  <script src="js/core.js"></script>
+  <script src="build/config.js"></script>
+  <script src="build/graph.js"></script>
+  <script src="build/content.en.js"></script>
+  <script src="build/content.pt-BR.js"></script>
+  <script src="build/i18n.js"></script>
+  <script src="build/extensions.js"></script>
+  <script src="build/css.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/ext.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/speed.js"></script>
+  <script src="js/camera.js"></script>
+  <script src="js/graph.js"></script>
+  <script src="js/inspector.js"></script>
+  <script src="js/reader.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/a11y-tree.js"></script>
+  <script src="js/app.js"></script>
+  <script src="build/loader.js"></script>
+<script>
+(function () {
+  var results = [];
+  function check(name, ok, detail) {
+    results.push({ name: name, ok: !!ok, detail: detail == null ? "" : String(detail) });
+  }
+  function report() {
+    var pass = results.filter(function (r) { return r.ok; }).length;
+    document.getElementById("smoke").textContent = results.map(function (r) {
+      return (r.ok ? "PASS " : "FAIL ") + r.name + (r.detail ? " :: " + r.detail : "");
+    }).join("\n");
+    document.title = (pass === results.length ? "PASS " : "FAIL ") + pass + "/" + results.length;
+  }
+  function steps(list, done) {
+    var i = 0;
+    function next() {
+      if (i >= list.length) return done();
+      var fn = list[i++];
+      try { fn(next); } catch (e) { check("exception in step " + i, false, e.message); next(); }
+    }
+    next();
+  }
+
+  window.addEventListener("load", function () {
+    setTimeout(function () {
+      steps([
+        function (next) {
+          check("14 chapter cards", document.querySelectorAll(".chapter-card").length === 14,
+                document.querySelectorAll(".chapter-card").length);
+          check("188+ leaves", document.querySelectorAll(".leaf").length >= 188,
+                document.querySelectorAll(".leaf").length);
+          check("outline starts with 5 zone roots",
+                document.querySelectorAll('#outline [role="treeitem"]').length === 5,
+                document.querySelectorAll('#outline [role="treeitem"]').length);
+          check("script extension activated",
+                Loupe.ext.activeIds().indexOf("sf.session-marks") >= 0,
+                JSON.stringify(Loupe.ext.activeIds()));
+          var leaf = document.querySelector('.leaf[data-target="chapter:01"]');
+          check("00 has a leaf pointing at 01", !!leaf);
+          if (leaf) leaf.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+          check("leaf click sets the 01 route", location.hash.indexOf("#/v/01") === 0, location.hash);
+          setTimeout(next, 150);
+        },
+        function (next) {
+          var sel = document.querySelector(".chapter-card.selected");
+          check("graph focuses 01", sel && sel.dataset.id === "01", sel && sel.dataset.id);
+          check("01 inner nodes render", document.querySelectorAll(".inner-node").length === 10,
+                document.querySelectorAll(".inner-node").length);
+          Loupe.a11y.expand("zone-control");
+          Loupe.a11y.expand("chapter-01");
+          var count = document.querySelectorAll('#outline [role="treeitem"]').length;
+          check("outline expands chapter 01 into nodes and leaves", count > 30, count);
+          Loupe.router.go({ view: "01", mode: "read", section: "ledger" });
+          setTimeout(next, 150);
+        },
+        function (next) {
+          var r = document.getElementById("reader");
+          check("reader opened 01", r.getAttribute("data-chapter") === "01", r.getAttribute("data-chapter"));
+          check("reader has 13 sections", r.getAttribute("data-sections") === "13", r.getAttribute("data-sections"));
+          check("reader shadow content mounted",
+                r.shadowRoot && r.shadowRoot.textContent.length > 1000,
+                r.shadowRoot ? r.shadowRoot.textContent.length : "no shadow");
+          check("reader title localised",
+                document.getElementById("readertitle").textContent === "Contracts and state",
+                document.getElementById("readertitle").textContent);
+          Loupe.speed.set(2);
+          check("speed control sets 2x", Loupe.speed.get() === 2, Loupe.speed.get());
+          Loupe.i18n.toggle();
+          check("language toggles to pt-BR", Loupe.i18n.get() === "pt-BR", Loupe.i18n.get());
+          check("pt-BR string served", Loupe.t("ui.reader") === "Ler", Loupe.t("ui.reader"));
+          Loupe.i18n.toggle();
+          Loupe.speed.set(0.5);
+          Loupe.router.go({ view: "01", node: "TX" });
+          setTimeout(next, 150);
+        },
+        function (next) {
+          check("inspector shows the script extension section",
+                document.getElementById("inspector").textContent.indexOf("Session marks") >= 0,
+                document.getElementById("inspector").textContent.slice(0, 120));
+          Loupe.router.go({ view: "00" });
+          setTimeout(next, 150);
+        },
+        function (next) {
+          Loupe.player.play("00-github-feature");
+          Loupe.player.seek(5);
+          var tok = document.querySelector(".flow-token");
+          check("flow token rendered", !!tok && /translate/.test(tok.getAttribute("transform") || ""),
+                tok && tok.getAttribute("transform"));
+          check("flow caption localised", document.getElementById("flowcaption").textContent.length > 10,
+                document.getElementById("flowcaption").textContent);
+          var ext = Loupe.data.extensions.payload || [];
+          check("two extensions loaded", ext.length === 2, ext.length);
+          next();
+        }
+      ], report);
+    }, 300);
+  });
+})();
+
+</script>
+</body>
+</html>

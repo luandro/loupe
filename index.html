@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loupe · Software Factory</title>
+  <link rel="stylesheet" href="css/loupe.css">
+</head>
+<body>
+  <header id="topbar">
+    <a id="brand" href="#/">◉ Loupe</a>
+    <nav id="breadcrumb" aria-label="Breadcrumb"></nav>
+    <div id="searchwrap">
+      <input id="search" type="search" autocomplete="off" aria-label="Search">
+      <div id="searchresults" hidden></div>
+    </div>
+    <div id="controls">
+      <button id="lang" class="ctl" title="Language">EN</button>
+      <label id="speedwrap" class="ctl" title="Animation speed">
+        <span data-i18n="ui.speed">Speed</span>
+        <input id="speed" type="range" min="0.25" max="2" step="0.25" value="0.5">
+        <output id="speedval">0.5×</output>
+      </label>
+      <button id="fit" class="ctl" data-i18n="ui.fit">Fit</button>
+      <button id="outlineBtn" class="ctl" aria-expanded="false">Outline</button>
+    </div>
+  </header>
+  <main id="shell">
+    <section id="graphpane">
+      <svg id="graph" role="application" aria-label="Architecture graph"></svg>
+      <div id="legend" aria-label="Legend"></div>
+      <div id="flowbar" hidden>
+        <div id="flowlist"></div>
+        <button id="flowplay" class="ctl">▶</button>
+        <button id="flowstep" class="ctl">⏭</button>
+        <input id="flowscrub" type="range" min="0" max="1000" value="0">
+        <span id="flowtime">0.0s</span>
+        <span id="flowcaption"></span>
+      </div>
+      <div id="minimap"><svg id="minimapsvg" width="160" height="120"></svg></div>
+    </section>
+    <aside id="inspector" aria-label="Inspector"></aside>
+    <section id="readerpane" hidden aria-label="Reader">
+      <div id="readertoolbar">
+        <button id="readerclose" class="ctl">✕</button>
+        <span id="readertitle"></span>
+      </div>
+      <sf-reader id="reader"></sf-reader>
+    </section>
+  </main>
+  <footer id="statusbar">
+    <span id="statusleft">Ready</span>
+    <span id="statusright"></span>
+  </footer>
+  <nav id="outline" role="tree" aria-label="Architecture outline"></nav>
+  <div id="keys" hidden></div>
+  <div id="toast" hidden></div>
+
+  <script src="js/core.js"></script>
+  <script src="build/config.js"></script>
+  <script src="build/graph.js"></script>
+  <script src="build/content.en.js"></script>
+  <script src="build/content.pt-BR.js"></script>
+  <script src="build/i18n.js"></script>
+  <script src="build/extensions.js"></script>
+  <script src="build/css.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/ext.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/speed.js"></script>
+  <script src="js/camera.js"></script>
+  <script src="js/graph.js"></script>
+  <script src="js/inspector.js"></script>
+  <script src="js/reader.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/a11y-tree.js"></script>
+  <script src="js/app.js"></script>
+  <script src="build/loader.js"></script>
+</body>
+</html>

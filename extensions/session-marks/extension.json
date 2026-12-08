@@ -1,0 +1,10 @@
+{
+  "id": "sf.session-marks",
+  "version": "1.0.0",
+  "engines": { "loupe": "^1.0.0" },
+  "displayName": "ext.sf.session-marks.name",
+  "main": "main.js",
+  "contributes": {
+    "translations": { "en": "i18n/en.json", "pt-BR": "i18n/pt-BR.json" }
+  }
+}
